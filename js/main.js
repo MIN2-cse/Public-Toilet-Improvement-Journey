@@ -130,7 +130,7 @@
 
   /* ---------- parallax ---------- */
   if (motionOK && st) {
-    document.querySelectorAll(".hero-photo img, .team-photo, .photo-frame, .fieldcompare, .scene-shell").forEach((el) => {
+    document.querySelectorAll(".team-photo, .photo-frame, .fieldcompare, .scene-shell").forEach((el) => {
       gsap.to(el, {
         yPercent: -5,
         ease: "none",
