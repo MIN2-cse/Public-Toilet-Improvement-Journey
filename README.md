@@ -120,6 +120,10 @@ The template should use these variables, which the form sends:
 
 If the two IDs are missing, or a send fails, the form does not dead-end: it reveals three working buttons — open your mail app, compose in Gmail, or copy the whole message — so a visitor's question still reaches the team.
 
+## Cache busting
+
+Every page links its own assets with a build stamp (`css/style.css?v=…`, `js/main.js?v=…`), regenerated on each run of the build script. Browsers therefore fetch the new file after a deploy instead of serving an hour-old copy.
+
 ## Deploy
 
 The repository is connected to Vercel (project `public-toilet-improvement-journey`). Any deployment serves the repo root as a static site; `vercel.json` keeps the plain `.html` URLs unchanged.
