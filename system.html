@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How it works · 3D module &amp; safety logic | DTSD Team 3</title>
+<meta name="description" content="Explore the smart toilet in 3D, follow the five-stage cleaning cycle and test the safety logic in the simulator.">
+<meta name="theme-color" content="#12334b">
+<meta property="og:title" content="How it works · 3D module &amp; safety logic | DTSD Team 3">
+<meta property="og:description" content="Explore the smart toilet in 3D, follow the five-stage cleaning cycle and test the safety logic in the simulator.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Newsreader:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=Sora:wght@600;700;800&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=6e4e376f">
+<script src="assets/vendor/gsap.min.js" defer></script>
+<script src="assets/vendor/ScrollTrigger.min.js" defer></script>
+<script src="js/main.js?v=6e4e376f" defer></script>
+<script src="js/site-kb.js?v=6e4e376f" defer></script>
+<script src="js/assistant.js?v=6e4e376f" defer></script>
+<script src="js/system.js?v=6e4e376f" defer></script>
+</head>
+<body>
+<div class="page-veil" id="pageVeil" aria-hidden="true"></div>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+<header class="nav" id="siteNav">
+  <div class="navin">
+    <a class="brand" href="index.html">
+      <span class="brand-mark"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s6 6.4 6 10.2A6 6 0 0 1 6 13.2C6 9.4 12 3 12 3z"/></svg></span>
+      <span>Smart Toilet<small>DTSD Team 3</small></span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="links" id="navLinks" aria-label="Main navigation"><a href="index.html">Home</a><a href="team.html">Team</a><a href="field-visit.html">Field visit</a><a href="insights.html">Insights</a><a href="scoping.html">Scoping</a><a href="ideation.html">Idea</a><a href="system.html" class="active" aria-current="page">System</a><a href="contact.html" class="nav-cta">Project query</a></nav>
+  </div>
+</header>
+<main id="main">
+<section class="page-hero">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span aria-current="page">How the system works</span></nav>
+    <h1>How the system works</h1>
+    <p>The system detects when a person leaves, checks that the toilet is safe and then runs an automatic cleaning cycle.</p>
+    <div class="meta"><span class="chip"><span class="k">Session</span> 06</span><span class="chip"><span class="k">Cycle</span> 5 stages</span><span class="chip"><span class="k">Model</span> Interactive 3D</span></div>
+  </div>
+</section>
+<section class="section tight">
+  <div class="wrap">
+    <div class="eyebrow" data-reveal>Interactive 3D module</div>
+    <h2 data-reveal>Walk around the system</h2>
+    <p class="intro" data-reveal>Drag to orbit, scroll to zoom. The model reacts to the five-stage cycle below &mdash; the person walks out, the sensors check the room, then the nozzles spray.</p>
+    <div class="scene-shell" id="sceneShell" data-reveal>
+      <canvas class="scene-canvas" id="sceneCanvas" height="520" aria-label="Interactive 3D model of the smart toilet module"></canvas>
+      <div class="scene-hud">
+        <span class="scene-badge">3D &middot; Three.js</span>
+        <div class="scene-tools">
+          <button type="button" id="sceneRotate" class="on">Orbit: on</button>
+          <button type="button" id="sceneReset">Reset view</button>
+        </div>
+      </div>
+      <div class="scene-foot">
+        <span class="scene-state" id="sceneState">System state: <b>Idle &mdash; monitoring</b></span>
+        <div class="scene-steps" id="sceneSteps" aria-hidden="true">
+          <span data-step="0">1 Person</span><span data-step="1">2 Leaves</span><span data-step="2">3 Check</span><span data-step="3">4 Wash</span><span data-step="4">5 Reset</span>
+        </div>
+        <span class="scene-hint">Drag to orbit &middot; scroll to zoom</span>
+      </div>
+      <div class="scene-fallback">
+        <p><b>3D view needs WebGL.</b></p>
+        <p>Your browser or device has it switched off. The flat diagram below shows the same layout.</p>
+      </div>
+    </div>
+    <div class="scene-legend" data-reveal>
+      <div><i style="background:#f2f8fc"></i> Toilet and cistern</div>
+      <div><i style="background:#9fd7ec"></i> 6,000 L storage tank</div>
+      <div><i style="background:#c6d6e0"></i> Valve, pump and pipes</div>
+      <div><i style="background:#2b7fae"></i> Nozzle arm</div>
+      <div><i style="background:#1b6b4f"></i> ESP32 controller</div>
+      <div><i style="background:#3f88a8"></i> Person (occupancy)</div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="eyebrow" data-reveal>The five-stage cycle</div>
+    <h2 data-reveal>From occupied to clean</h2>
+    <div class="system-workflow" data-reveal>
+      <div class="diagram-pane">
+        <svg class="diagram-svg" viewBox="0 0 780 540" role="img" aria-label="System diagram showing a toilet room with PIR and door sensors, overhead spray nozzles, water tank, valve, pump and ESP32 controller">
+              <defs><pattern id="tiles" width="72" height="72" patternUnits="userSpaceOnUse"><path d="M72 0H0V72" fill="none" stroke="#d5ddd7" stroke-width="1.4"/></pattern></defs>
+              <rect x="35" y="45" width="420" height="420" fill="url(#tiles)" stroke="#20543f" stroke-width="7"/>
+              <rect x="39" y="258" width="412" height="42" fill="#62866b"/>
+              <rect x="39" y="435" width="412" height="30" fill="#e1eee5"/>
+              <path d="M39 435h412" stroke="#20543f" stroke-width="3"/>
+              <g fill="#39755b"><rect x="39" y="435" width="30" height="30"/><rect x="99" y="435" width="30" height="30"/><rect x="159" y="435" width="30" height="30"/><rect x="219" y="435" width="30" height="30"/><rect x="279" y="435" width="30" height="30"/><rect x="339" y="435" width="30" height="30"/><rect x="399" y="435" width="30" height="30"/></g>
+              <rect x="60" y="185" width="92" height="250" fill="#28654d" stroke="#174a36" stroke-width="4"/>
+              <rect x="120" y="292" width="22" height="10" rx="3" fill="#75d6a5"/><rect x="120" y="312" width="22" height="10" rx="5" fill="#eaf7ef"/>
+              <rect x="144" y="173" width="16" height="13" rx="2" fill="#f5c938" stroke="#172d22" stroke-width="2"/>
+              <text x="47" y="163" font-size="17" font-weight="700" fill="#1b3026">Door sensor</text>
+              <path d="M184 50h340v12H184z" fill="none" stroke="#66766d" stroke-dasharray="5 5" stroke-width="2"/>
+              <path d="M190 62l-8 245 145 0z" fill="#f6d86a" opacity=".17"/>
+              <path d="M184 49h24" stroke="#f1c52f" stroke-width="12" stroke-linecap="round"/>
+              <path d="M183 48q12 28 25 0" fill="#f4c52f" stroke="#1b3026" stroke-width="2"/>
+              <text x="220" y="72" font-size="17" font-weight="700" fill="#1b3026">PIR sensor</text>
+              <g id="humanFigure" class="person-figure" aria-label="Person using the toilet">
+                <circle cx="230" cy="222" r="17" fill="#e7b98d" stroke="#174a36" stroke-width="2.5"/>
+                <path d="M215 218q2-18 17-18 14 1 16 18-9-7-17-7-8 0-16 7" fill="#263c32"/>
+                <path d="M212 244q18-13 36 0l9 73h-54z" fill="#3c83a2" stroke="#174a36" stroke-width="2.5"/>
+                <path d="M214 252l-23 43M246 252l20 42" fill="none" stroke="#e7b98d" stroke-width="10" stroke-linecap="round"/>
+                <path d="M218 317l-7 57M243 317l8 57" fill="none" stroke="#263c32" stroke-width="12" stroke-linecap="round"/>
+                <path d="M211 374h-15M251 374h15" stroke="#263c32" stroke-width="8" stroke-linecap="round"/>
+                <rect x="196" y="180" width="68" height="22" rx="11" fill="#fff" stroke="#b7cfc0"/>
+                <text x="230" y="195" text-anchor="middle" class="person-label">PERSON</text>
+              </g>
+              <g id="sprayEffect" aria-hidden="true">
+                <path class="spray-stream" d="M267 112l-20 46M334 112l-5 46M401 112l12 46" stroke="#4aa7d8" stroke-width="4" stroke-linecap="round"/>
+              </g>
+              <path d="M340 355h66v72h-15l-5 38h-46l5-38q-23-12-23-45h65" fill="#fff" stroke="#83958b" stroke-width="3"/>
+              <path d="M321 353h75v10h-75z" fill="#fff" stroke="#83958b" stroke-width="3"/>
+              <path d="M398 294h48v80h-22" fill="none" stroke="#8c9a91" stroke-width="4"/>
+              <path d="M252 94H473V278H548" fill="none" stroke="#7d8e85" stroke-width="10" stroke-linejoin="round"/>
+              <text x="396" y="78" font-size="17" font-weight="700" fill="#1b3026">Nozzles</text>
+              <g fill="#65776e"><path d="M267 94l-10 18h20z"/><path d="M334 94l-10 18h20z"/><path d="M401 94l-10 18h20z"/></g>
+              <path d="M160 180V28H490V385H505M490 28V18" fill="none" stroke="#6e8176" stroke-width="2" stroke-dasharray="5 5"/>
+              <path d="M590 202h64v178h-60" fill="none" stroke="#6e8176" stroke-width="2" stroke-dasharray="5 5"/>
+              <rect x="500" y="45" width="145" height="148" rx="10" fill="#fff" stroke="#20543f" stroke-width="5"/>
+              <rect x="505" y="94" width="135" height="94" fill="#5ba5c9"/>
+              <text x="528" y="77" font-size="17" font-weight="700" fill="#1b3026">Water tank</text>
+              <circle cx="632" cy="164" r="8" fill="#f4c52f" stroke="#1b3026" stroke-width="2"/>
+              <path d="M570 193v34" stroke="#7d8e85" stroke-width="9"/>
+              <path d="M555 232l15 10 15-10-15-10zM555 252l15-10 15 10-15 10z" fill="#b8c8bf" stroke="#1b3026" stroke-width="2"/>
+              <text x="597" y="247" font-size="17" font-weight="700" fill="#1b3026">Valve</text>
+              <path d="M570 263v20" stroke="#7d8e85" stroke-width="8"/>
+              <circle cx="570" cy="300" r="27" fill="#dce8e1" stroke="#1b3026" stroke-width="3"/>
+              <path d="M553 300h34M570 283v34" stroke="#1b3026" stroke-width="5" stroke-linecap="round"/>
+              <text x="605" y="306" font-size="17" font-weight="700" fill="#1b3026">Pump</text>
+              <path d="M570 328v42" stroke="#6e8176" stroke-width="2" stroke-dasharray="5 5"/>
+              <rect x="500" y="385" width="135" height="67" rx="8" fill="#142e23"/>
+              <circle cx="518" cy="418" r="7" fill="#73d5a4"/>
+              <text x="550" y="426" font-size="18" font-weight="800" fill="white">ESP32</text>
+              <path d="M500 418H485V18H184" fill="none" stroke="#6e8176" stroke-width="2" stroke-dasharray="5 5"/>
+            </svg>
+      </div>
+      <div class="workflow-pane">
+        <div class="workflow-dots" id="workflowDots" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span>
+        </div>
+        <div class="workflow-steps" id="workflowSteps">
+          <div class="workflow-step"><h3>Person enters</h3><p>The system marks the toilet occupied.</p></div>
+          <div class="workflow-step"><h3>Person leaves</h3><p>The door changes state and the controller waits.</p></div>
+          <div class="workflow-step"><h3>Safety check</h3><p>No occupancy signal after the delay, and the water level is OK.</p></div>
+          <div class="workflow-step"><h3>Cleaning</h3><p>The valve and pump run for a limited time.</p></div>
+          <div class="workflow-step"><h3>Stop and reset</h3><p>The pump switches off and monitoring resumes.</p></div>
+        </div>
+        <p class="workflow-ready" id="workflowReady">Ready. The toilet is vacant.</p>
+        <p class="workflow-status" id="workflowStatus">Select Run the cycle to begin the process.</p>
+        <div class="workflow-buttons">
+          <button class="btn" id="workflowRun" type="button">Run the cycle</button>
+          <button class="btn btn-ghost" id="workflowNext" type="button">Next step</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section tint">
+  <div class="wrap">
+    <div class="sim" data-reveal>
+      <div class="sim-head">
+        <div class="eyebrow">Safety simulator</div>
+        <h3>Try the safety logic</h3>
+        <p>Change the sensors below, then run the cycle. Cleaning only starts when every check passes.</p>
+      </div>
+      <div class="controls">
+        <div class="control">
+          <label for="movement">Movement</label>
+          <select id="movement">
+            <option value="none">No person detected</option>
+            <option value="person">Person detected</option>
+          </select>
+        </div>
+        <div class="control">
+          <label for="door">Door</label>
+          <select id="door">
+            <option value="closed">Closed</option>
+            <option value="open">Open</option>
+          </select>
+        </div>
+        <div class="control">
+          <label for="water">Water</label>
+          <select id="water">
+            <option value="ok">Level OK</option>
+            <option value="low">Low</option>
+          </select>
+        </div>
+      </div>
+      <div class="status" id="status" role="status">Ready. The toilet is vacant.</div>
+      <div class="simactions">
+        <button class="btn" id="run" type="button">Run the cycle</button>
+        <button class="btn btn-ghost" id="next" type="button">Next step</button>
+        <button class="btn btn-ghost" id="reset" type="button">Reset</button>
+      </div>
+      <ol class="timeline" id="timeline">
+        <li>Person enters &mdash; The system marks the toilet occupied.</li>
+        <li>Person leaves &mdash; The door changes state and the controller waits.</li>
+        <li>Safety check &mdash; No occupancy signal after the delay, and the water level is OK.</li>
+        <li>Cleaning &mdash; The valve and pump run for a limited time.</li>
+        <li>Stop and reset &mdash; The pump switches off and monitoring resumes.</li>
+      </ol>
+      <div class="safety">
+        <h3>Never spray while a person may still be inside</h3>
+        <p>A PIR sensor can miss someone sitting still. If occupancy is uncertain, cleaning does not start.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="split">
+      <div data-reveal>
+        <div class="eyebrow">Electrical design</div>
+        <h2>Powering it safely</h2>
+        <p class="intro">A regulated 12 V DC supply runs the pump, and a buck converter feeds the 5 V electronics. Battery backup is optional.</p>
+        <ul class="checklist">
+          <li><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Wiring is protected and enclosures are splash-resistant.</span></li>
+          <li><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>A manual override lets staff stop the cycle at any time.</span></li>
+          <li><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Mains work needs a qualified installer.</span></li>
+        </ul>
+      </div>
+      <div class="panel" data-reveal data-delay="0.1">
+        <h3>Still to be proven</h3>
+        <p style="font-size:15px;color:var(--muted);margin:0 0 14px">This is a proposed design. Our test target is at least <b>98%</b> correct occupied or vacant decisions, and we have not proven it yet.</p>
+        <div class="constraint"><span>Occupied / vacant accuracy target</span><b>&ge; 98%</b></div>
+        <div class="constraint"><span>Fail-safe on uncertain readings</span><b>Pump stays OFF</b></div>
+        <div class="constraint"><span>Current status</span><b>Proposed design</b></div>
+        <a class="btn btn-ghost" href="contact.html" style="margin-top:16px">Ask about the design <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="wrap"><nav class="pager" aria-label="Page navigation"><a href="ideation.html"><small>&larr; Previous</small><b>Idea</b></a><a class="next" href="contact.html"><small>Next &rarr;</small><b>Project query</b></a></nav></div>
+</main>
+
+<div class="assist" id="assist">
+  <button class="assist-fab" id="assistFab" type="button" aria-expanded="false" aria-controls="assistPanel">
+    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.6a8.4 8.4 0 0 1-8.4 8.4H8.2L4 23v-4.3a8.4 8.4 0 0 1 8.6-15.1A8.4 8.4 0 0 1 21 11.6z"/><circle cx="12.4" cy="10.2" r="2"/><path d="M9.1 15.4c.4-1.7 1.7-2.6 3.3-2.6s2.9.9 3.3 2.6"/></svg><span class="assist-fab-text">Ask a doubt</span>
+  </button>
+  <section class="assist-panel" id="assistPanel" hidden aria-label="Project assistant">
+    <header class="assist-head">
+      <span class="assist-avatar"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8.4" r="3.4"/><path d="M5.2 20c.6-3.4 3.3-5.4 6.8-5.4s6.2 2 6.8 5.4"/></svg></span>
+      <div><b>Project assistant</b><span>Answers on the design, water and safety</span></div>
+      <button class="assist-reset" id="assistReset" type="button" aria-label="Start the conversation again" title="Start again">&#8635;</button>
+      <button class="assist-close" id="assistClose" type="button" aria-label="Close the assistant"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </header>
+    <div class="assist-log" id="assistLog" role="log" aria-live="polite" aria-label="Conversation"></div>
+    <div class="assist-chips" id="assistChips"></div>
+    <form class="assist-form" id="assistForm">
+      <label class="assist-sr" for="assistInput">Your question</label>
+      <input id="assistInput" type="text" autocomplete="off" placeholder="Ask about the system...">
+      <button type="submit" aria-label="Send the question"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>
+    </form>
+    <p class="assist-note">A helper on this page &mdash; nothing is sent anywhere. If it misses your question, <a href="contact.html">write to the team</a>.</p>
+  </section>
+</div>
+
+<footer class="footer">
+  <div class="footer-in">
+    <div>
+      <b>Smart Toilet Cleaning System</b>
+      <p class="small">A public toilet that cleans itself once you leave. A Design Thinking &amp; Social Innovation project by DTSD Team 3 &mdash; Environment theme, SDG 6: Clean Water and Sanitation.</p>
+    </div>
+    <div><b>Project</b><nav aria-label="Project pages"><a href="index.html">Overview</a><a href="field-visit.html">Field visit</a><a href="scoping.html">Problem scoping</a><a href="ideation.html">Our idea</a><a href="system.html">How it works</a></nav></div>
+    <div><b>Contact</b>
+      <nav aria-label="Contact links">
+        <a href="contact.html">Project query</a>
+        <a href="team.html">The team</a>
+        <a href="mailto:niranjanchatla08@gmail.com">niranjanchatla08@gmail.com</a>
+      </nav>
+    </div>
+  </div>
+  <div class="footer-base">
+    <span>&copy; <span data-year>2026</span> DTSD Team 3 &middot; B.Tech &middot; 26QM1A05xx</span>
+    <span>Environment theme &middot; SDG 6 &middot; Mehdipatnam, Hyderabad</span>
+    <span>Studied at <a href="https://kgr.ac.in/" target="_blank" rel="noopener noreferrer">KG Reddy College of Engineering &amp; Technology</a></span>
+  </div>
+</footer>
+<button class="to-top" id="toTop" aria-label="Back to top"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+<script type="module" src="js/toilet3d.js?v=6e4e376f"></script>
+</body>
+</html>

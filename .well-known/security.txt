@@ -1,0 +1,5 @@
+Contact: mailto:niranjanchatla08@gmail.com
+Expires: 2027-12-31T00:00:00.000Z
+Preferred-Languages: en
+Canonical: https://public-toilet-improvement-journey.vercel.app/.well-known/security.txt
+Policy: https://github.com/MIN2-cse/Public-Toilet-Improvement-Journey/blob/main/SECURITY.md
