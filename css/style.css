@@ -539,8 +539,14 @@ html.gsap [data-reveal]{opacity:1;transform:none;transition:none}
 .assist-head div{min-width:0}
 .assist-head b{display:block;font-family:var(--font-serif);font-weight:600;font-size:15px;color:var(--navy);line-height:1.25}
 .assist-head div span{display:block;font-size:11.5px;color:var(--muted);line-height:1.4}
-.assist-close{
+.assist-reset{
   margin-left:auto;flex:none;width:30px;height:30px;display:grid;place-items:center;
+  border:1px solid var(--line);border-radius:8px;background:#fff;color:#7b93a2;cursor:pointer;
+  font-size:15px;line-height:1;
+}
+.assist-reset:hover{color:var(--navy);background:var(--sky)}
+.assist-close{
+  flex:none;width:30px;height:30px;display:grid;place-items:center;
   border:1px solid var(--line);border-radius:8px;background:#fff;color:#7b93a2;cursor:pointer;
 }
 .assist-close:hover{color:var(--navy);background:var(--sky)}
@@ -593,3 +599,32 @@ html.gsap [data-reveal]{opacity:1;transform:none;transition:none}
 .form-alt-row{display:flex;gap:8px;flex-wrap:wrap}
 .form-alt-row .btn{font-size:13px;padding:10px 16px}
 @media(max-width:520px){.form-alt-row .btn{width:100%}}
+
+/* answer cards and guided tour inside the assistant */
+.assist-card{
+  background:#fff;border:1px solid var(--line);border-radius:12px;padding:13px 14px;
+  max-width:94%;box-shadow:0 6px 18px rgba(18,51,75,.05);
+}
+.assist-card .assist-kicker{
+  display:block;font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--blue);margin-bottom:6px;
+}
+.assist-card b{
+  display:block;font-family:var(--font-serif);font-weight:600;font-size:15px;line-height:1.3;
+  color:var(--navy);margin-bottom:6px;
+}
+.assist-card p{margin:0;font-size:13.5px;line-height:1.62;color:#3d5766}
+.assist-card .assist-go{
+  display:inline-block;margin-top:10px;font-size:12.5px;font-weight:700;color:var(--blue);
+  border-bottom:1px solid currentColor;padding-bottom:1px;
+}
+.assist-card .assist-go:hover{color:var(--navy)}
+.assist-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:10px}
+.assist-actions .assist-go{margin-top:0}
+.assist-next{
+  font:600 12.5px/1 var(--font-body);color:#fff;background:var(--navy);border:1px solid var(--navy);
+  border-radius:6px;padding:8px 12px;cursor:pointer;
+}
+.assist-next:hover{background:var(--blue-2);border-color:var(--blue-2)}
+.assist-card.tour{border-color:#cfe6f2;background:linear-gradient(180deg,#fbfdff,#fff)}
+.assist-chips{min-height:0}

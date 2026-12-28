@@ -73,7 +73,7 @@ Hardened deployment — details and proof in **[SECURITY.md](SECURITY.md)**:
 ## Project assistant
 
 A small helper widget (bottom-right) answers common questions about the sensors, the cleaning cycle, water use, safety and the team.
-It is deliberately self-contained: the knowledge base is generated from the built pages into `js/site-kb.js` (59 passages across all eight pages), matching is plain string work scored with a small TF-IDF pass, and **nothing the visitor types is sent anywhere** — no API key, no external request, so it works inside the strict CSP. If a question does not match, it points to the query page.
+It works like a guide rather than a search box: opening it offers eight tappable topics, every answer is a card with a link to the page it came from, and each answer offers follow-up chips built from the neighbouring headings on that same page. There is also a six-stop guided tour of the project. It is deliberately self-contained: the knowledge base is generated from the built pages into `js/site-kb.js` (59 passages across all eight pages), matching is plain string work scored with a small TF-IDF pass, and **nothing the visitor types is sent anywhere** — no API key, no external request, so it works inside the strict CSP. If a question does not match, it points to the query page.
 
 ## About the system
 
