@@ -415,8 +415,8 @@ html.gsap [data-reveal]{opacity:1;transform:none;transition:none}
 .hero.light .hero-inner{
   position:relative;z-index:1;
   grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);
-  gap:clamp(30px,5vw,72px);
-  align-items:center;max-width:1140px;
+  gap:clamp(26px,3.4vw,44px) clamp(30px,5vw,64px);
+  align-items:end;max-width:1140px;
 }
 .hero-eyebrow{
   display:block;background:none;border:0;box-shadow:none;padding:0;border-radius:0;
@@ -452,15 +452,20 @@ html.gsap [data-reveal]{opacity:1;transform:none;transition:none}
   background:linear-gradient(135deg,var(--blue),#3fb6a8);color:#fff;
 }
 
+.hero-foot{
+  grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;
+  gap:18px clamp(24px,4vw,56px);flex-wrap:wrap;
+  border-top:1px solid rgba(18,51,75,.14);padding-top:20px;margin-top:clamp(10px,2vw,20px);
+}
 .hero.light .hero-stats{
-  background:none;border:0;border-top:1px solid rgba(18,51,75,.14);border-radius:0;
-  box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;
-  padding:18px 0 0;margin-top:30px;max-width:520px;gap:clamp(16px,3vw,34px);
+  background:none;border:0;border-radius:0;box-shadow:none;
+  backdrop-filter:none;-webkit-backdrop-filter:none;
+  padding:0;margin:0;max-width:none;gap:clamp(18px,3.6vw,44px);
 }
 .hero.light .hero-stat strong{font-family:var(--font-serif);font-weight:600;font-size:22px}
 .hero.light .hero-stat span{font-size:12.5px;color:#6b8494}
 .hero.light .hero-stat-sep{height:30px;background:rgba(18,51,75,.12)}
-.hero.light .herofoot{margin-top:20px;font-size:12.5px;letter-spacing:.04em;color:#7b93a2}
+.hero.light .herofoot{margin:0;font-size:12.5px;letter-spacing:.04em;color:#7b93a2}
 
 /* entrance: subtle, short, and it never hides the headline */
 .hero.light .hero-eyebrow,
@@ -482,6 +487,14 @@ html.gsap [data-reveal]{opacity:1;transform:none;transition:none}
 }
 
 .section h2,.page-hero h1{font-family:var(--font-serif);font-weight:500;letter-spacing:-.008em;line-height:1.14}
+
+@media(max-width:900px){
+  .hero.light .hero-inner{grid-template-columns:1fr;gap:26px;align-items:start}
+  .hero-photo{justify-self:start;max-width:none}
+  .hero.light .hero-title{max-width:none}
+  .hero-foot{flex-direction:column;align-items:flex-start;gap:14px}
+  .hero.light .hero-stats{gap:22px}
+}
 
 /* team photo on the team page */
 .team-photo-wrap{position:relative;margin:0 0 26px}
