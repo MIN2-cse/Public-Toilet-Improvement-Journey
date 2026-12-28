@@ -414,7 +414,7 @@ html.gsap [data-reveal]{opacity:1;transform:none;transition:none}
 }
 .hero.light .hero-inner{
   position:relative;z-index:1;
-  grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);
+  grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);
   gap:clamp(30px,5vw,72px);
   align-items:center;max-width:1140px;
 }
@@ -434,11 +434,11 @@ html.gsap [data-reveal]{opacity:1;transform:none;transition:none}
 .hero-title em::after{content:none}
 .hero.light .lead{color:#4f6979;font-size:17.5px;line-height:1.7;max-width:52ch}
 .hero-photo{
-  position:relative;margin:0;width:100%;max-width:520px;justify-self:end;
+  position:relative;margin:0;width:100%;max-width:566px;justify-self:end;
 }
 .hero-photo img{
   display:block;width:100%;height:auto;aspect-ratio:auto;object-fit:fill;
-  border:10px solid #fff;border-radius:2px;
+  border:8px solid #fff;border-radius:2px;
   box-shadow:0 0 0 1px rgba(18,51,75,.10),0 16px 40px rgba(18,51,75,.13);
   background:#fff;
 }
