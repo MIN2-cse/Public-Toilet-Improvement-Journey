@@ -1,374 +1,231 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Smart Toilet Cleaning System | DTSD Team 3</title>
-  <meta name="description" content="A public toilet that cleans itself once you leave. Smart Automatic Toilet Cleaning System — a Design Thinking & Social Innovation project by DTSD Team 3.">
-  <meta name="theme-color" content="#12334b">
-  <meta property="og:title" content="Smart Toilet Cleaning System | DTSD Team 3">
-  <meta property="og:description" content="It waits until the toilet is empty, checks that it is safe, then runs a short wash.">
-  <meta property="og:type" content="website">
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smart Toilet Cleaning System | DTSD Team 3</title>
+<meta name="description" content="A public toilet that cleans itself once you leave. A Design Thinking & Social Innovation project by DTSD Team 3 — Environment theme, SDG 6.">
+<meta name="theme-color" content="#12334b">
+<meta property="og:title" content="Smart Toilet Cleaning System | DTSD Team 3">
+<meta property="og:description" content="A public toilet that cleans itself once you leave. A Design Thinking & Social Innovation project by DTSD Team 3 — Environment theme, SDG 6.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script src="assets/vendor/gsap.min.js" defer></script>
+<script src="assets/vendor/ScrollTrigger.min.js" defer></script>
+<script src="js/main.js" defer></script>
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
-  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+<header class="nav" id="siteNav">
+  <div class="navin">
+    <a class="brand" href="index.html">
+      <span class="brand-mark"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s6 6.4 6 10.2A6 6 0 0 1 6 13.2C6 9.4 12 3 12 3z"/></svg></span>
+      <span>Smart Toilet<small>DTSD Team 3</small></span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="links" id="navLinks" aria-label="Main navigation"><a href="index.html" class="active" aria-current="page">Home</a><a href="team.html">Team</a><a href="field-visit.html">Field visit</a><a href="insights.html">Insights</a><a href="scoping.html">Scoping</a><a href="ideation.html">Idea</a><a href="system.html">System</a><a href="contact.html" class="nav-cta">Project query</a></nav>
+  </div>
+</header>
+<main id="main">
+<section class="hero">
+  <div class="hero-bg" aria-hidden="true">
+    <span class="blob blob-a"></span><span class="blob blob-b"></span><span class="blob blob-c"></span>
+    <span class="bubble b1"></span><span class="bubble b2"></span><span class="bubble b3"></span>
+    <span class="bubble b4"></span><span class="bubble b5"></span><span class="bubble b6"></span>
+  </div>
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <div class="hero-badge"><span class="badge-dot" aria-hidden="true"></span> Design Thinking &middot; Social Innovation &middot; Environment</div>
+      <h1>A public toilet that <span class="hl">cleans itself</span> once you leave.</h1>
+      <p class="lead">The Smart Automatic Toilet Cleaning System is a Design Thinking and Social Innovation project by DTSD Team 3. It waits until the toilet is empty, checks that it is safe, then runs a short wash.</p>
+      <div class="actions">
+        <a class="btn btn-lg" href="system.html">See how it works <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn-ghost btn-lg" href="field-visit.html">See what we found</a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat"><strong><span data-count="5">5</span></strong><span>stage cycle</span></div>
+        <div class="hero-stat-sep" aria-hidden="true"></div>
+        <div class="hero-stat"><strong><span data-count="3">3</span> sensors</strong><span>PIR &middot; door &middot; water</span></div>
+        <div class="hero-stat-sep" aria-hidden="true"></div>
+        <div class="hero-stat"><strong>SDG <span data-count="6">6</span></strong><span>clean water &amp; sanitation</span></div>
+      </div>
+      <div class="herofoot">
+        <span class="dot dot-live" aria-hidden="true"></span>
+        <span><b>Vacant.</b> Turn the lock to walk in.</span>
+        <span class="scroll-cue" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 4v13M6 11l6 6 6-6"/></svg></span>
+      </div>
+    </div>
+    <div class="stage3d" aria-hidden="true">
+      <div class="glow"></div>
+      <div class="ring"></div>
+      <div class="module-tilt">
+        <div class="module3d">
+          <div class="layer3d">
+            <div class="plate" style="--z:74px"><span class="ico">&#9678;</span><b>Sense</b><small>PIR &middot; door &middot; water</small></div>
+            <div class="plate" style="--z:-74px"><span class="ico">&#9889;</span><b>Clean</b><small>valve &middot; pump &middot; nozzles</small></div>
+          </div>
+          <div class="core">ESP32</div>
+          <div class="pill3d" style="--x:-158px;--y:-56px;--z:0">Safety locked</div>
+          <div class="pill3d" style="--x:118px;--y:62px;--z:0">Auto stop</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap">
+    <div class="eyebrow" data-reveal>What the system does</div>
+    <h2 data-reveal>Sense, decide, then clean &mdash; in that order</h2>
+    <p class="intro" data-reveal>The system detects when the toilet is vacant, then runs a short, controlled cleaning cycle. Nothing sprays while someone may still be inside.</p>
+    <div class="cards">
+      <article class="card" data-reveal data-tilt>
+        <div class="icon-chip">&#9678;</div>
+        <h3>Sense</h3>
+        <p>A PIR sensor looks for a person moving inside, a door sensor notices the door opening and closing, and a water-level sensor keeps the pump from running dry.</p>
+      </article>
+      <article class="card" data-reveal data-delay="0.08" data-tilt>
+        <div class="icon-chip">&#9672;</div>
+        <h3>Decide</h3>
+        <p>An ESP32 controller reads every sensor, waits, and starts cleaning only when all of them agree that the toilet is empty and safe.</p>
+      </article>
+      <article class="card" data-reveal data-delay="0.16" data-tilt>
+        <div class="icon-chip">&#9889;</div>
+        <h3>Clean</h3>
+        <p>The valve and pump run for a limited time and switch off on their own, while sprinkler nozzles spray water across the toilet.</p>
+      </article>
+    </div>
+  </div>
+</section>
 
-  <!-- ============ NAV ============ -->
-  <header class="nav" id="siteNav">
-    <div class="navin wrap">
-      <a class="brand" href="#top" aria-label="DTSD Team 3 — home">
-        <span class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.7s6.5 7 6.5 11.3a6.5 6.5 0 0 1-13 0C5.5 9.7 12 2.7 12 2.7z"/></svg>
-        </span>
-        DTSD · TEAM 3
+<section class="section tint">
+  <div class="wrap">
+    <div class="split">
+      <div>
+        <div class="eyebrow" data-reveal>Session 01 &middot; Theme and SDG alignment</div>
+        <h2 data-reveal>Why clean water and sanitation</h2>
+        <p class="intro" data-reveal>Our group selected the <b>Environment</b> theme. It connects to one of the United Nations Sustainable Development Goals.</p>
+        <div class="sdg" data-reveal>
+          <div class="sdg-num">6</div>
+          <div>
+            <b style="font-family:var(--font-display);font-size:18px;display:block;margin-bottom:4px">Clean Water and Sanitation</b>
+            <p>Public toilets need both halves of that goal: clean water, and proper sanitation.</p>
+          </div>
+        </div>
+        <a class="btn btn-ghost" href="scoping.html" style="margin-top:20px" data-reveal>See the problem scoping <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+      <figure class="photo-frame" data-reveal style="margin:0">
+        <img class="photo" src="https://website-enhancement-bfe69f.netlify.app/.netlify/images?fm=webp&amp;url=%2Fimg%2Fhandwashing.webp&amp;w=900"
+             alt="Hands being washed under a running tap, in front of green tiles" loading="lazy"
+             data-fallback="assets/placeholder-handwashing.svg" onerror="this.onerror=null;this.src=this.dataset.fallback">
+        <figcaption class="photo-chip">SDG 6 &middot; Clean Water</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="eyebrow" data-reveal>The project, page by page</div>
+    <h2 data-reveal>Six sessions, one journey</h2>
+    <p class="intro" data-reveal>Every step of the Design Thinking process is documented &mdash; from the field visit at Mehdipatnam Bus Stand to the safety logic that decides when the pump may run.</p>
+    <div class="session-grid">
+      <a class="session-card" href="team.html" data-reveal data-tilt>
+        <span class="no">Our group</span><h3>The team</h3>
+        <p>Six B.Tech students working on the Environment theme.</p>
+        <span class="go">Meet the team <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
       </a>
-      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="Open menu">
-        <span></span><span></span><span></span>
-      </button>
-      <nav class="links" id="navLinks" aria-label="Sections">
-        <a href="#team">Team</a>
-        <a href="#theme">01 Theme</a>
-        <a href="#field">02 Field visit</a>
-        <a href="#insights">03 Insights</a>
-        <a href="#scoping">04 Scoping</a>
-        <a href="#ideation">05 Ideation</a>
-        <a href="#system" class="nav-cta">06 System</a>
+      <a class="session-card" href="field-visit.html" data-reveal data-delay="0.06" data-tilt>
+        <span class="no">Session 02</span><h3>Field visit</h3>
+        <p>The toilet as we found it, and a draggable before/after view.</p>
+        <span class="go">See the photos <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+      <a class="session-card" href="insights.html" data-reveal data-delay="0.12" data-tilt>
+        <span class="no">Session 03</span><h3>User insights</h3>
+        <p>Who is affected, and why the problem is worth solving.</p>
+        <span class="go">Read the insights <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+      <a class="session-card" href="scoping.html" data-reveal data-delay="0.18" data-tilt>
+        <span class="no">Session 04</span><h3>Problem scoping</h3>
+        <p>Storage, water use, design criteria and real constraints.</p>
+        <span class="go">See the numbers <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+      <a class="session-card" href="ideation.html" data-reveal data-delay="0.24" data-tilt>
+        <span class="no">Session 05</span><h3>Our idea</h3>
+        <p>Sense, decide, clean &mdash; and the parts that make it work.</p>
+        <span class="go">Explore the idea <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+      <a class="session-card" href="system.html" data-reveal data-delay="0.3" data-tilt>
+        <span class="no">Session 06 &middot; 3D</span><h3>How it works</h3>
+        <p>A rotating 3D module, the five-stage cycle and the safety simulator.</p>
+        <span class="go">Open the 3D model <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="section tint">
+  <div class="wrap">
+    <div class="split">
+      <div>
+        <div class="eyebrow" data-reveal>Key numbers</div>
+        <h2 data-reveal>Designed around the water we actually have</h2>
+        <p class="intro" data-reveal>A 6,000 litre tank and a 4,000 litre daily need shape every decision in the design &mdash; one full tank covers a day and a half.</p>
+        <a class="btn" href="scoping.html" data-reveal>Full scoping page <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+      <div class="stats" style="margin:0">
+        <div class="stat" data-reveal><strong><span data-count="6000">6,000</span> L</strong><small>Storage limit</small></div>
+        <div class="stat" data-reveal data-delay="0.06"><strong><span data-count="4000">4,000</span> L</strong><small>Needed each day</small></div>
+        <div class="stat" data-reveal data-delay="0.12"><strong><span data-count="5">5</span> stages</strong><small>Cleaning cycle</small></div>
+        <div class="stat" data-reveal data-delay="0.18"><strong><span data-count="3">3</span> sensors</strong><small>PIR, door, water level</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="panel" data-reveal style="display:grid;grid-template-columns:1.4fr 1fr;gap:24px;align-items:center;padding:30px">
+      <div>
+        <div class="eyebrow">Project query</div>
+        <h2 style="margin:8px 0 8px">Questions about the design?</h2>
+        <p style="margin:0;color:var(--muted)">Ask about the sensors, the safety logic, the water budget or anything else &mdash; the form reaches the team by email.</p>
+      </div>
+      <div style="display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap">
+        <a class="btn" href="contact.html">Send a query <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn-ghost" href="system.html">Try the simulator</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="footer">
+  <div class="footer-in">
+    <div>
+      <b>Smart Toilet Cleaning System</b>
+      <p class="small">A public toilet that cleans itself once you leave. A Design Thinking &amp; Social Innovation project by DTSD Team 3 &mdash; Environment theme, SDG 6: Clean Water and Sanitation.</p>
+    </div>
+    <div><b>Project</b><nav aria-label="Project pages"><a href="index.html">Overview</a><a href="field-visit.html">Field visit</a><a href="scoping.html">Problem scoping</a><a href="ideation.html">Our idea</a><a href="system.html">How it works</a></nav></div>
+    <div><b>Contact</b>
+      <nav aria-label="Contact links">
+        <a href="contact.html">Project query</a>
+        <a href="team.html">The team</a>
+        <a href="mailto:niranjanchatla08@gmail.com">niranjanchatla08@gmail.com</a>
       </nav>
     </div>
-  </header>
-
-  <main id="main">
-    <!-- ============ HERO ============ -->
-    <section class="hero" id="top">
-      <div class="hero-bg" aria-hidden="true">
-        <span class="blob blob-a"></span>
-        <span class="blob blob-b"></span>
-        <span class="blob blob-c"></span>
-        <span class="bubble b1"></span><span class="bubble b2"></span><span class="bubble b3"></span>
-        <span class="bubble b4"></span><span class="bubble b5"></span><span class="bubble b6"></span>
-      </div>
-      <div class="wrap hero-inner">
-        <div class="hero-badge reveal" data-reveal>
-          <span class="badge-dot" aria-hidden="true"></span>
-          Design Thinking · Social Innovation · Environment
-        </div>
-        <h1 class="reveal" data-reveal> A public toilet that <span class="hl">cleans itself</span> once you leave.</h1>
-        <p class="lead reveal" data-reveal>The Smart Automatic Toilet Cleaning System is a Design Thinking and Social Innovation project by DTSD Team 3. It waits until the toilet is empty, checks that it is safe, then runs a short wash.</p>
-        <div class="actions reveal" data-reveal>
-          <a class="btn btn-primary" href="#system">See how it works
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </a>
-          <a class="btn btn-ghost" href="#field">See what we found</a>
-        </div>
-        <div class="hero-stats reveal" data-reveal>
-          <div class="hero-stat"><strong><span data-count="5">5</span></strong><span>stage cycle</span></div>
-          <div class="hero-stat-sep" aria-hidden="true"></div>
-          <div class="hero-stat"><strong><span data-count="3">3</span> sensors</strong><span>PIR · door · water</span></div>
-          <div class="hero-stat-sep" aria-hidden="true"></div>
-          <div class="hero-stat"><strong>SDG <span data-count="6">6</span></strong><span>clean water &amp; sanitation</span></div>
-        </div>
-        <div class="herofoot reveal" data-reveal>
-          <span class="dot dot-live" aria-hidden="true"></span>
-          <span><b>Vacant.</b> Turn the lock to walk in.</span>
-          <span class="scroll-cue" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 4v13M6 11l6 6 6-6"/></svg>
-          </span>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ TEAM ============ -->
-    <section class="section" id="team">
-      <div class="wrap">
-        <div class="eyebrow reveal" data-reveal>Our group</div>
-        <h2 class="reveal" data-reveal>Six B.Tech students, one everyday problem</h2>
-        <p class="intro reveal" data-reveal>We are Team 3, working on a Design Thinking project under the Environment theme. We explore the problems people face with public toilets, and propose a system that keeps them clean.</p>
-        <div class="teamgrid">
-          <div class="person reveal" data-reveal><span class="avatar" style="--h:199">RA</span><div><b>Rajesh</b><span>26QM1A0519</span></div></div>
-          <div class="person reveal" data-reveal><span class="avatar" style="--h:168">CT</span><div><b>Charan Tej</b><span>26QM1A0543</span></div></div>
-          <div class="person reveal" data-reveal><span class="avatar" style="--h:222">NI</span><div><b>Niranjan</b><span>26QM1A0544</span></div></div>
-          <div class="person reveal" data-reveal><span class="avatar" style="--h:152">SU</span><div><b>Sujan</b><span>26QM1A0550</span></div></div>
-          <div class="person reveal" data-reveal><span class="avatar" style="--h:185">HA</span><div><b>Harshith</b><span>26QM1A0554</span></div></div>
-          <div class="person reveal" data-reveal><span class="avatar" style="--h:340">DH</span><div><b>Dhakshitha</b><span>26QM1A0558</span></div></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ THEME / SDG ============ -->
-    <section class="section tint" id="theme">
-      <div class="wrap split">
-        <div>
-          <div class="eyebrow reveal" data-reveal>Session 01</div>
-          <h2 class="reveal" data-reveal>Theme and SDG alignment</h2>
-          <p class="intro reveal" data-reveal>Our group selected the Environment theme. It connects to one of the United Nations Sustainable Development Goals.</p>
-          <div class="sdg reveal" data-reveal>
-            <span class="sdg-num" aria-hidden="true">6</span>
-            <p><b>Clean Water and Sanitation</b><br>Public toilets need both halves of that goal: clean water, and proper sanitation.</p>
-          </div>
-        </div>
-        <div class="photo-frame reveal" data-reveal>
-          <img class="photo" src="https://website-enhancement-bfe69f.netlify.app/.netlify/images?fm=webp&url=%2Fimg%2Fhandwashing.webp&w=900" alt="Hands being washed under a running tap, in front of green tiles" loading="lazy" onerror="this.onerror=null;this.src='assets/placeholder-handwashing.svg';">
-          <span class="photo-chip">SDG 6 · Clean Water</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ FIELD VISIT ============ -->
-    <section class="section" id="field">
-      <div class="wrap">
-        <div class="eyebrow reveal" data-reveal>Session 02</div>
-        <h2 class="reveal" data-reveal>What we saw at Mehdipatnam Bus Stand</h2>
-        <p class="intro reveal" data-reveal>This is the toilet as we found it at 7 in the morning. Drag across the photo to see the same room clean.</p>
-        <div class="fieldcompare reveal" id="compare" data-reveal>
-          <img src="https://website-enhancement-bfe69f.netlify.app/img/field-visit.webp" alt="Field visit photo showing the toilet before cleaning" loading="lazy" onerror="this.onerror=null;this.src='assets/placeholder-field.svg';">
-          <img class="clean" id="cleanImg" src="https://website-enhancement-bfe69f.netlify.app/.netlify/images?fm=webp&url=%2Fimg%2Fclean-concept.webp&w=1400" alt="AI concept of the same toilet clean and dry" loading="lazy" onerror="this.onerror=null;this.src='assets/placeholder-clean.svg';">
-          <span class="tag tag-left">Our photo</span>
-          <span class="tag tag-right">Concept image</span>
-          <span class="compare-handle" id="compareHandle" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg>
-          </span>
-          <input aria-label="Compare before and after photos" id="slider" type="range" min="0" max="100" value="50">
-        </div>
-        <p class="caption reveal" data-reveal>Photo taken 9 November 2026, Mehdipatnam, Hyderabad. The clean view is an AI-made concept based on our photo, not a real result.</p>
-        <ul class="bullets reveal" data-reveal>
-          <li>Public toilets may not be cleaned regularly.</li>
-          <li>Some toilets have insufficient water.</li>
-          <li>Bad smell makes users uncomfortable.</li>
-          <li>Some have no handwashing facilities.</li>
-          <li>Users want clean, safe, well-maintained toilets.</li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- ============ INSIGHTS ============ -->
-    <section class="section tint" id="insights">
-      <div class="wrap">
-        <div class="eyebrow reveal" data-reveal>Session 03</div>
-        <h2 class="reveal" data-reveal>User insights</h2>
-        <p class="intro reveal" data-reveal>People need clean toilets with proper water supply, regular cleaning and hygiene facilities.</p>
-        <div class="cards">
-          <div class="insight reveal" data-reveal>
-            <span class="icon-chip" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
-            <h3>Affected first</h3><p>The general public</p>
-          </div>
-          <div class="insight reveal" data-reveal>
-            <span class="icon-chip" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"/></svg></span>
-            <h3>Also affected</h3><p>Municipal Corporation, government authorities, cleaning staff, contractors and local residents.</p>
-          </div>
-          <div class="insight reveal" data-reveal>
-            <span class="icon-chip" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg></span>
-            <h3>Why solve it</h3><p>It helps prevent disease, maintain hygiene and improve public health.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ SCOPING ============ -->
-    <section class="section" id="scoping">
-      <div class="wrap">
-        <div class="eyebrow reveal" data-reveal>Session 04</div>
-        <h2 class="reveal" data-reveal>Problem scoping</h2>
-        <p class="intro reveal" data-reveal>People need clean, safe and hygienic public toilets with proper water supply and regular cleaning, to protect public health.</p>
-        <div class="split">
-          <div>
-            <div class="stats">
-              <div class="stat reveal" data-reveal><strong><span data-count="6000">6,000</span> L</strong><small>Storage limit</small></div>
-              <div class="stat reveal" data-reveal><strong><span data-count="4000">4,000</span> L</strong><small>Needed each day</small></div>
-            </div>
-            <p class="intro reveal" data-reveal>One full tank covers a day and a half.</p>
-            <h3 class="reveal" data-reveal>Design criteria</h3>
-            <div class="criteria">
-              <div class="criterion reveal" data-reveal><b>Cleanliness · 90%</b><div class="bar" role="progressbar" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100" aria-label="Cleanliness 90 percent"><i style="--w:90%"></i></div></div>
-              <div class="criterion reveal" data-reveal><b>Hygiene · 90%</b><div class="bar" role="progressbar" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100" aria-label="Hygiene 90 percent"><i style="--w:90%"></i></div></div>
-              <div class="criterion reveal" data-reveal><b>Water availability</b><span>4,000 L/day</span></div>
-              <div class="criterion reveal" data-reveal><b>Maintenance</b><span>1 time/day</span></div>
-            </div>
-          </div>
-          <div class="panel reveal" data-reveal>
-            <h3>Constraints</h3>
-            <div class="constraint"><span>Limited budget</span><b>₹1,00,000/month</b></div>
-            <div class="constraint"><span>Water storage</span><b>6,000 L</b></div>
-            <div class="constraint"><span>Maintenance difficulties</span><b>4 times/month</b></div>
-            <div class="constraint"><span>Staff shortage</span><b>2 persons</b></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ IDEATION ============ -->
-    <section class="section tint" id="ideation">
-      <div class="wrap">
-        <div class="eyebrow reveal" data-reveal>Session 05</div>
-        <h2 class="reveal" data-reveal>Our idea: sense, decide, clean</h2>
-        <p class="intro reveal" data-reveal>The Smart Automatic Toilet Cleaning System detects when the toilet is vacant, then runs a short, controlled cleaning cycle.</p>
-        <div class="three">
-          <div class="step reveal" data-reveal>
-            <div class="num">1</div><h3>Sense</h3>
-            <p><b>PIR sensor</b><br>Looks for a person moving inside.<br><br><b>Door sensor</b><br>Notices the door opening and closing.<br><br><b>Water-level sensor</b><br>Stops the pump from running dry.</p>
-          </div>
-          <div class="step reveal" data-reveal>
-            <div class="num">2</div><h3>Decide</h3>
-            <p><b>ESP32 controller</b><br>Reads every sensor, waits, and starts cleaning only when all of them agree.</p>
-          </div>
-          <div class="step reveal" data-reveal>
-            <div class="num">3</div><h3>Clean</h3>
-            <p><b>Valve and pump</b><br>Run for a limited time, then switch off.<br><br><b>Sprinkler nozzles</b><br>Spray water across the toilet.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ SYSTEM ============ -->
-    <section class="section" id="system">
-      <div class="wrap">
-        <div class="eyebrow reveal" data-reveal>Session 06</div>
-        <h2 class="reveal" data-reveal>How the system works</h2>
-        <p class="intro reveal" data-reveal>The system detects when a person leaves, checks that the toilet is safe and then runs an automatic cleaning cycle.</p>
-
-        <div class="system-workflow reveal" data-reveal>
-          <div class="diagram-pane">
-            <svg class="diagram-svg" viewBox="0 0 780 540" role="img" aria-label="System diagram showing a toilet room with PIR and door sensors, overhead spray nozzles, water tank, valve, pump and ESP32 controller">
-              <defs><pattern id="tiles" width="72" height="72" patternUnits="userSpaceOnUse"><path d="M72 0H0V72" fill="none" stroke="#d5ddd7" stroke-width="1.4"/></pattern></defs>
-              <rect x="35" y="45" width="420" height="420" fill="url(#tiles)" stroke="#20543f" stroke-width="7"/>
-              <rect x="39" y="258" width="412" height="42" fill="#62866b"/>
-              <rect x="39" y="435" width="412" height="30" fill="#e1eee5"/>
-              <path d="M39 435h412" stroke="#20543f" stroke-width="3"/>
-              <g fill="#39755b"><rect x="39" y="435" width="30" height="30"/><rect x="99" y="435" width="30" height="30"/><rect x="159" y="435" width="30" height="30"/><rect x="219" y="435" width="30" height="30"/><rect x="279" y="435" width="30" height="30"/><rect x="339" y="435" width="30" height="30"/><rect x="399" y="435" width="30" height="30"/></g>
-              <rect x="60" y="185" width="92" height="250" fill="#28654d" stroke="#174a36" stroke-width="4"/>
-              <rect x="120" y="292" width="22" height="10" rx="3" fill="#75d6a5"/><rect x="120" y="312" width="22" height="10" rx="5" fill="#eaf7ef"/>
-              <rect x="144" y="173" width="16" height="13" rx="2" fill="#f5c938" stroke="#172d22" stroke-width="2"/>
-              <text x="47" y="163" font-size="17" font-weight="700" fill="#1b3026">Door sensor</text>
-              <path d="M184 50h340v12H184z" fill="none" stroke="#66766d" stroke-dasharray="5 5" stroke-width="2"/>
-              <path d="M190 62l-8 245 145 0z" fill="#f6d86a" opacity=".17"/>
-              <path d="M184 49h24" stroke="#f1c52f" stroke-width="12" stroke-linecap="round"/>
-              <path d="M183 48q12 28 25 0" fill="#f4c52f" stroke="#1b3026" stroke-width="2"/>
-              <text x="220" y="72" font-size="17" font-weight="700" fill="#1b3026">PIR sensor</text>
-              <g id="humanFigure" class="person-figure" aria-label="Person using the toilet">
-                <circle cx="230" cy="222" r="17" fill="#e7b98d" stroke="#174a36" stroke-width="2.5"/>
-                <path d="M215 218q2-18 17-18 14 1 16 18-9-7-17-7-8 0-16 7" fill="#263c32"/>
-                <path d="M212 244q18-13 36 0l9 73h-54z" fill="#3c83a2" stroke="#174a36" stroke-width="2.5"/>
-                <path d="M214 252l-23 43M246 252l20 42" fill="none" stroke="#e7b98d" stroke-width="10" stroke-linecap="round"/>
-                <path d="M218 317l-7 57M243 317l8 57" fill="none" stroke="#263c32" stroke-width="12" stroke-linecap="round"/>
-                <path d="M211 374h-15M251 374h15" stroke="#263c32" stroke-width="8" stroke-linecap="round"/>
-                <rect x="196" y="180" width="68" height="22" rx="11" fill="#fff" stroke="#b7cfc0"/>
-                <text x="230" y="195" text-anchor="middle" class="person-label">PERSON</text>
-              </g>
-              <g id="sprayEffect" aria-hidden="true">
-                <path class="spray-stream" d="M267 112l-20 46M334 112l-5 46M401 112l12 46" stroke="#4aa7d8" stroke-width="4" stroke-linecap="round"/>
-              </g>
-              <path d="M340 355h66v72h-15l-5 38h-46l5-38q-23-12-23-45h65" fill="#fff" stroke="#83958b" stroke-width="3"/>
-              <path d="M321 353h75v10h-75z" fill="#fff" stroke="#83958b" stroke-width="3"/>
-              <path d="M398 294h48v80h-22" fill="none" stroke="#8c9a91" stroke-width="4"/>
-              <path d="M252 94H473V278H548" fill="none" stroke="#7d8e85" stroke-width="10" stroke-linejoin="round"/>
-              <text x="396" y="78" font-size="17" font-weight="700" fill="#1b3026">Nozzles</text>
-              <g fill="#65776e"><path d="M267 94l-10 18h20z"/><path d="M334 94l-10 18h20z"/><path d="M401 94l-10 18h20z"/></g>
-              <path d="M160 180V28H490V385H505M490 28V18" fill="none" stroke="#6e8176" stroke-width="2" stroke-dasharray="5 5"/>
-              <path d="M590 202h64v178h-60" fill="none" stroke="#6e8176" stroke-width="2" stroke-dasharray="5 5"/>
-              <rect x="500" y="45" width="145" height="148" rx="10" fill="#fff" stroke="#20543f" stroke-width="5"/>
-              <rect x="505" y="94" width="135" height="94" fill="#5ba5c9"/>
-              <text x="528" y="77" font-size="17" font-weight="700" fill="#1b3026">Water tank</text>
-              <circle cx="632" cy="164" r="8" fill="#f4c52f" stroke="#1b3026" stroke-width="2"/>
-              <path d="M570 193v34" stroke="#7d8e85" stroke-width="9"/>
-              <path d="M555 232l15 10 15-10-15-10zM555 252l15-10 15 10-15 10z" fill="#b8c8bf" stroke="#1b3026" stroke-width="2"/>
-              <text x="597" y="247" font-size="17" font-weight="700" fill="#1b3026">Valve</text>
-              <path d="M570 263v20" stroke="#7d8e85" stroke-width="8"/>
-              <circle cx="570" cy="300" r="27" fill="#dce8e1" stroke="#1b3026" stroke-width="3"/>
-              <path d="M553 300h34M570 283v34" stroke="#1b3026" stroke-width="5" stroke-linecap="round"/>
-              <text x="605" y="306" font-size="17" font-weight="700" fill="#1b3026">Pump</text>
-              <path d="M570 328v42" stroke="#6e8176" stroke-width="2" stroke-dasharray="5 5"/>
-              <rect x="500" y="385" width="135" height="67" rx="8" fill="#142e23"/>
-              <circle cx="518" cy="418" r="7" fill="#73d5a4"/>
-              <text x="550" y="426" font-size="18" font-weight="800" fill="white">ESP32</text>
-              <path d="M500 418H485V18H184" fill="none" stroke="#6e8176" stroke-width="2" stroke-dasharray="5 5"/>
-            </svg>
-          </div>
-          <div class="workflow-pane">
-            <div class="workflow-dots" id="workflowDots" aria-hidden="true">
-              <span></span><span></span><span></span><span></span><span></span>
-            </div>
-            <div class="workflow-steps" id="workflowSteps">
-              <div class="workflow-step active"><h3>Person enters</h3><p>The system marks the toilet occupied.</p></div>
-              <div class="workflow-step"><h3>Person leaves</h3><p>The door changes state and the controller waits.</p></div>
-              <div class="workflow-step"><h3>Safety check</h3><p>No occupancy signal after the delay, and the water level is OK.</p></div>
-              <div class="workflow-step"><h3>Cleaning</h3><p>The valve and pump run for a limited time.</p></div>
-              <div class="workflow-step"><h3>Stop and reset</h3><p>The pump switches off and monitoring resumes.</p></div>
-            </div>
-            <div class="workflow-ready" id="workflowReady">Ready. The toilet is vacant.</div>
-            <div class="workflow-buttons">
-              <button class="btn btn-primary" id="workflowRun" type="button">Run the cycle</button>
-              <button class="btn btn-ghost" id="workflowNext" type="button">Next step</button>
-            </div>
-            <div class="workflow-status" id="workflowStatus" aria-live="polite">Select Run the cycle to begin the process.</div>
-          </div>
-        </div>
-
-        <div class="sim reveal" data-reveal>
-          <div class="sim-head">
-            <h3>Try the safety logic</h3>
-            <p>Change the sensors below, then run the cycle. Cleaning only starts when every check passes.</p>
-          </div>
-          <div class="controls">
-            <div class="control"><label for="movement">Movement</label><select id="movement"><option value="none">None</option><option value="person">Person detected</option></select></div>
-            <div class="control"><label for="door">Door</label><select id="door"><option value="closed">Closed</option><option value="open">Open</option></select></div>
-            <div class="control"><label for="water">Water</label><select id="water"><option value="ok">OK</option><option value="low">Low</option></select></div>
-          </div>
-          <div class="status" id="status" aria-live="polite">Ready. The toilet is vacant.</div>
-          <div class="simactions">
-            <button class="btn btn-primary" id="run" type="button">Run the cycle</button>
-            <button class="btn btn-ghost" id="next" type="button">Next step</button>
-            <button class="btn btn-ghost" id="reset" type="button">Reset</button>
-          </div>
-          <ol class="timeline" id="timeline">
-            <li>Person enters — The system marks the toilet occupied.</li>
-            <li>Person leaves — The door changes state and the controller waits.</li>
-            <li>Safety check — No occupancy signal after the delay, and the water level is OK.</li>
-            <li>Cleaning — The valve and pump run for a limited time.</li>
-            <li>Stop and reset — The pump switches off and monitoring resumes.</li>
-          </ol>
-          <div class="safety">
-            <h3>Never spray while a person may still be inside</h3>
-            <p>A PIR sensor can miss someone sitting still. If occupancy is uncertain, cleaning does not start.</p>
-          </div>
-        </div>
-
-        <div class="split" style="margin-top:30px">
-          <div class="reveal" data-reveal>
-            <h3>Electrical design</h3>
-            <p class="intro">A regulated 12 V DC supply runs the pump, and a buck converter feeds the 5 V electronics. Battery backup is optional.</p>
-            <p class="intro">Wiring is protected, enclosures are splash-resistant, and there is a manual override. Mains work needs a qualified installer.</p>
-          </div>
-          <div class="panel reveal" data-reveal>
-            <h3>Still to be proven</h3>
-            <p>This is a proposed design. Our test target is at least <b>98%</b> correct occupied or vacant decisions, and we have not proven it yet.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="footer">
-    <div class="wrap footer-in">
-      <div>
-        <b>DTSD Team 3</b><br>
-        <span>Public Toilet Improvement Journey</span>
-      </div>
-      <div class="small">
-        The handwashing picture and the clean toilet view are AI-made. The field visit photo is ours.<br>
-        <a href="#top">Back to top ↑</a>
-      </div>
-    </div>
-  </footer>
-
-  <button class="to-top" id="toTop" aria-label="Back to top">
-    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
-  </button>
-
-  <script src="js/main.js" defer></script>
+  </div>
+  <div class="footer-base">
+    <span>&copy; <span data-year>2026</span> DTSD Team 3 &middot; B.Tech &middot; 26QM1A05xx</span>
+    <span>Motion: GSAP &middot; 3D: Three.js &middot; Mail: EmailJS</span>
+  </div>
+</footer>
+<button class="to-top" id="toTop" aria-label="Back to top"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
 </body>
 </html>

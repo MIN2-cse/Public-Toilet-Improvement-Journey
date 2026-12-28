@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project query · Smart Toilet Cleaning System | DTSD Team 3</title>
+<meta name="description" content="Ask DTSD Team 3 about the smart toilet design, sensors, safety logic or collaboration — the query form sends your message by email.">
+<meta name="theme-color" content="#12334b">
+<meta property="og:title" content="Project query · Smart Toilet Cleaning System | DTSD Team 3">
+<meta property="og:description" content="Ask DTSD Team 3 about the smart toilet design, sensors, safety logic or collaboration — the query form sends your message by email.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script src="assets/vendor/gsap.min.js" defer></script>
+<script src="assets/vendor/ScrollTrigger.min.js" defer></script>
+<script src="js/main.js" defer></script>
+<script src="assets/vendor/email.min.js" defer></script>
+<script src="js/emailjs-config.js" defer></script>
+<script src="js/contact.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+<header class="nav" id="siteNav">
+  <div class="navin">
+    <a class="brand" href="index.html">
+      <span class="brand-mark"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s6 6.4 6 10.2A6 6 0 0 1 6 13.2C6 9.4 12 3 12 3z"/></svg></span>
+      <span>Smart Toilet<small>DTSD Team 3</small></span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="links" id="navLinks" aria-label="Main navigation"><a href="index.html">Home</a><a href="team.html">Team</a><a href="field-visit.html">Field visit</a><a href="insights.html">Insights</a><a href="scoping.html">Scoping</a><a href="ideation.html">Idea</a><a href="system.html">System</a><a href="contact.html" class="nav-cta active">Project query</a></nav>
+  </div>
+</header>
+<main id="main">
+<section class="page-hero">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span aria-current="page">Project query</span></nav>
+    <h1>Project query</h1>
+    <p>Ask the team about the design, the sensors, the safety logic or anything else. Messages go straight to the team's inbox.</p>
+    <div class="meta"><span class="chip"><span class="k">Reply</span> By email</span><span class="chip"><span class="k">Best for</span> Queries &amp; collaboration</span></div>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap">
+    <div class="contact-grid">
+      <form class="form-card" id="queryForm" novalidate data-reveal>
+        <h2 style="margin:0 0 6px;font-size:24px">Send a query</h2>
+        <p style="margin:0 0 18px;color:var(--muted);font-size:14px">Fields marked * are required.</p>
+        <div class="field two">
+          <div>
+            <label for="from_name">Your name *</label>
+            <input id="from_name" name="from_name" type="text" autocomplete="name" placeholder="Your full name" required>
+          </div>
+          <div>
+            <label for="reply_to">Email address *</label>
+            <input id="reply_to" name="reply_to" type="email" autocomplete="email" placeholder="you@example.com" required>
+          </div>
+        </div>
+        <div class="field two">
+          <div>
+            <label for="role">You are</label>
+            <select id="role" name="role">
+              <option>Student</option>
+              <option>Teacher or faculty</option>
+              <option>Government or municipal body</option>
+              <option>NGO or organisation</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div>
+            <label for="topic">Topic</label>
+            <select id="topic" name="topic">
+              <option>Project query</option>
+              <option>Design and safety logic</option>
+              <option>Collaboration or funding</option>
+              <option>Media or presentation</option>
+              <option>Feedback</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="message">Your message *</label>
+          <textarea id="message" name="message" placeholder="Tell us what you would like to know about the project." required></textarea>
+        </div>
+        <div style="position:absolute;left:-9999px" aria-hidden="true">
+          <label for="company">Company</label>
+          <input id="company" name="company" type="text" tabindex="-1" autocomplete="off">
+        </div>
+        <button class="btn btn-lg" id="formSubmit" type="submit">Send the query</button>
+        <p class="form-note">Your details are used only to reply to this message. They are sent through EmailJS and are not stored on this site.</p>
+        <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+      </form>
+      <div class="contact-side">
+        <div class="contact-item" data-reveal>
+          <div class="icon-chip" style="margin:0">&#9993;</div>
+          <div><b>Email the team</b><a id="mailFallback" href="mailto:niranjanchatla08@gmail.com">niranjanchatla08@gmail.com</a></div>
+        </div>
+        <div class="contact-item" data-reveal data-delay="0.06">
+          <div class="icon-chip" style="margin:0">&#127891;</div>
+          <div><b>Project</b><span>Design Thinking &amp; Social Innovation &middot; Environment theme &middot; SDG 6</span></div>
+        </div>
+        <div class="contact-item" data-reveal data-delay="0.12">
+          <div class="icon-chip" style="margin:0">&#128205;</div>
+          <div><b>Field site</b><span>Mehdipatnam Bus Stand, Hyderabad &mdash; visited 9 November 2026</span></div>
+        </div>
+        <div class="contact-item" data-reveal data-delay="0.18">
+          <div class="icon-chip" style="margin:0">&#128101;</div>
+          <div><b>The team</b><a href="team.html">DTSD Team 3 &mdash; six members</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section tint">
+  <div class="wrap narrow faq">
+    <div class="eyebrow" data-reveal>Before you write</div>
+    <h2 data-reveal>Common questions</h2>
+    <details data-reveal>
+      <summary>What exactly does the system do?</summary>
+      <p>It waits until the toilet is empty, checks a PIR sensor, a door sensor and a water-level sensor, and only then runs a timed wash with a valve and a pump. The five stages are on the <a href="system.html" style="color:var(--blue);text-decoration:underline">system page</a>.</p>
+    </details>
+    <details data-reveal>
+      <summary>Is there a working model?</summary>
+      <p>The current version is a proposed design. The 3D module and the safety simulator on the system page show how the logic behaves; the physical build is still to be tested.</p>
+    </details>
+    <details data-reveal>
+      <summary>Can we use this for a college or municipal project?</summary>
+      <p>Write to us with a short description of what you have in mind and we will share the documentation and drawings we have.</p>
+    </details>
+    <details data-reveal>
+      <summary>How is the form delivered?</summary>
+      <p>Through EmailJS. If the mail keys are not configured on a copy of the site, the form opens your own mail app with the message ready to send instead.</p>
+    </details>
+  </div>
+</section>
+<div class="wrap"><nav class="pager" aria-label="Page navigation"><a href="system.html"><small>&larr; Previous</small><b>System</b></a></nav></div>
+</main>
+<footer class="footer">
+  <div class="footer-in">
+    <div>
+      <b>Smart Toilet Cleaning System</b>
+      <p class="small">A public toilet that cleans itself once you leave. A Design Thinking &amp; Social Innovation project by DTSD Team 3 &mdash; Environment theme, SDG 6: Clean Water and Sanitation.</p>
+    </div>
+    <div><b>Project</b><nav aria-label="Project pages"><a href="index.html">Overview</a><a href="field-visit.html">Field visit</a><a href="scoping.html">Problem scoping</a><a href="ideation.html">Our idea</a><a href="system.html">How it works</a></nav></div>
+    <div><b>Contact</b>
+      <nav aria-label="Contact links">
+        <a href="contact.html">Project query</a>
+        <a href="team.html">The team</a>
+        <a href="mailto:niranjanchatla08@gmail.com">niranjanchatla08@gmail.com</a>
+      </nav>
+    </div>
+  </div>
+  <div class="footer-base">
+    <span>&copy; <span data-year>2026</span> DTSD Team 3 &middot; B.Tech &middot; 26QM1A05xx</span>
+    <span>Motion: GSAP &middot; 3D: Three.js &middot; Mail: EmailJS</span>
+  </div>
+</footer>
+<button class="to-top" id="toTop" aria-label="Back to top"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+</body>
+</html>
