@@ -576,3 +576,27 @@ html.no-motion .cine-loader{display:none}
   .hero.cinematic .hero-inner{grid-template-columns:1fr}
   .cine-scroll{display:none}
 }
+
+/* ============================================================
+   v3.1 · CSS-driven cinematic intro (works without JS,
+   cannot leave content hidden if a script stalls)
+   ============================================================ */
+.hero.cinematic .ha{
+  opacity:0;transform:translateY(18px);
+  animation:heroIn .95s cubic-bezier(.16,1,.3,1) forwards;
+  animation-delay:var(--d,.4s);
+}
+@keyframes heroIn{to{opacity:1;transform:none}}
+.cine-title .line>span{
+  transform:translateY(118%);
+  animation:lineIn 1.05s cubic-bezier(.16,1,.3,1) forwards;
+  animation-delay:var(--d,.7s);
+}
+@keyframes lineIn{to{transform:translateY(0)}}
+.cine-loader{animation:loaderOut .55s ease 1.15s forwards}
+@keyframes loaderOut{to{opacity:0;visibility:hidden}}
+.cine-loader.done{opacity:0;visibility:hidden;pointer-events:none}
+@media(prefers-reduced-motion:reduce){
+  .hero.cinematic .ha,.cine-title .line>span{opacity:1;transform:none;animation:none}
+  .cine-loader{animation:none;display:none}
+}

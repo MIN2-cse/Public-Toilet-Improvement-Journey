@@ -104,36 +104,6 @@
     document.querySelectorAll("[data-reveal]").forEach((el) => el.classList.add("in"));
   }
 
-  /* ---------- cinematic hero sequence ---------- */
-  const cineTitle = document.querySelector(".cine-title");
-  if (motionOK && cineTitle) {
-    const lines = Array.from(cineTitle.querySelectorAll(".line > span"));
-    const bits = [".cine-kicker", ".hero.cinematic .lead", ".hero.cinematic .actions", ".hero-stats", ".herofoot", ".cine-scroll", ".stage3d"];
-    gsap.set(lines, { yPercent: 118 });
-    gsap.set(cineTitle.querySelectorAll(".line"), { clipPath: "inset(0 0 0 0)" });
-    gsap.set(bits, { opacity: 0, y: 22 });
-
-    const tl = gsap.timeline({ delay: loader ? 0.9 : 0.15, defaults: { ease: "expo.out" } });
-    tl.to(".cine-kicker", { opacity: 1, y: 0, duration: 0.8 })
-      .to(lines, { yPercent: 0, duration: 1.15, stagger: 0.11 }, "-=0.5")
-      .to(".hero.cinematic .lead", { opacity: 1, y: 0, duration: 0.9 }, "-=0.75")
-      .to(".hero.cinematic .actions", { opacity: 1, y: 0, duration: 0.8 }, "-=0.65")
-      .to(".hero-stats", { opacity: 1, y: 0, duration: 0.8 }, "-=0.6")
-      .to(".herofoot", { opacity: 1, y: 0, duration: 0.6 }, "-=0.5")
-      .to(".stage3d", { opacity: 1, y: 0, duration: 1.1 }, "-=1.1")
-      .to(".cine-scroll", { opacity: 1, y: 0, duration: 0.6 }, "-=0.5");
-
-    // slow float on the whole visual
-    gsap.to(".hero.cinematic .stage3d", {
-      y: -14,
-      duration: 4,
-      repeat: -1,
-      yoyo: true,
-      ease: "sine.inOut",
-      delay: 2
-    });
-  }
-
   /* ---------- CSS 3D module: orbit + pointer parallax ---------- */
   const module3d = document.querySelector(".module3d");
   const tiltWrap = document.querySelector(".module-tilt");
