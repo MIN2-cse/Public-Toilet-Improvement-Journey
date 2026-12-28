@@ -6,7 +6,9 @@
 
 ## Live site
 
-Open `index.html` in a browser, or deploy this repo to GitHub Pages / Vercel (static site — no build step needed).
+**https://public-toilet-improvement-journey.vercel.app** — deployed on Vercel (static site, no build step).
+
+You can also open `index.html` locally in any browser.
 
 ## What's inside
 
