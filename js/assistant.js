@@ -1,8 +1,9 @@
 /* ============================================================
-   Project assistant — a small, self-contained helper for questions
-   about the Smart Toilet Cleaning System.
-   Everything runs in the visitor's browser: no API keys, no network
-   requests, no analytics. Answers are written from the project pages.
+   Project assistant — answers from the project's own pages.
+   Every chunk of site text is loaded from js/site-kb.js (generated from the
+   built HTML), scored against the question, and the closest passage is
+   returned with a link to the page it came from.
+   Runs entirely in the browser: no key, no request, no analytics.
    ============================================================ */
 (function () {
   "use strict";
@@ -20,79 +21,209 @@
   if (!fab || !panel || !log || !form || !input) return;
 
   var GREETING =
-    "Hello. I am a helper for this project page. Ask me about the sensors, the cleaning cycle, " +
-    "water use, the safety rules or the team — I will point you to the right page.";
+    "Hello. I have read every page of this project. Ask about the sensors, the cleaning cycle, " +
+    "water use, the safety logic, the field visit, the team or anything else on the site.";
 
   var FALLBACK =
-    "I do not have that one. The <a href=\"contact.html\">project query page</a> reaches the team " +
-    "directly, and the <a href=\"system.html\">system page</a> covers the technical detail.";
+    "I could not find that anywhere on the site. The <a href=\"contact.html\">project query page</a> " +
+    "reaches the team directly, and every page is listed in the menu at the top.";
 
-  /* each entry: keys = phrases that should match, a = the answer */
-  var KB = [
+  var CHIPS = [
+    "What did you see at the bus stand?",
+    "How much water does it use?",
+    "How does it know the toilet is empty?",
+    "Is it built yet?"
+  ];
+
+  /* questions about the helper itself, answered directly */
+  var META = [
     {
-      keys: ["empty", "know the toilet is empty", "occupied", "someone inside", "person inside", "vacant", "detect"],
-      a: "Three things have to agree before anything happens. A PIR sensor looks for movement inside, a door sensor sees the door open and close, and a water-level sensor keeps the pump from running dry. The ESP32 controller waits until all three say the toilet is empty and safe. Nothing sprays while a person may still be inside — that rule comes first, before water saving."
+      keys: ["who are you", "are you a bot", "are you a robot", "are you ai", "chatbot", "what can you do", "help me"],
+      a: "I am a helper built into this page. I read the text of the whole site — the field visit, the insights, " +
+         "the numbers, the idea, the 3D system page and the team — and quote the part that answers you. " +
+         "Nothing you type leaves your browser, and a team member answers anything I miss."
     },
     {
-      keys: ["5 stage", "five stage", "stages", "cycle", "step by step", "process"],
-      a: "The cycle has five stages: <b>1.</b> person enters — the system stands down; <b>2.</b> person leaves — the door sensor notices; <b>3.</b> safety check — sensors confirm the room is empty; <b>4.</b> cleaning — valve and pump run for a fixed time while the nozzles spray; <b>5.</b> stop and reset — water stops on its own and the system waits for the next person. You can watch it run on the <a href=\"system.html\">system page</a>."
+      keys: ["contact", "email", "phone", "reach you", "write to you", "query"],
+      a: "Write through the <a href=\"contact.html\">project query page</a> or to niranjanchatla08@gmail.com. " +
+         "A person replies, not me."
     },
     {
-      keys: ["water", "litre", "liter", "how much water", "tank", "storage", "4000", "6000"],
-      a: "The site has a 6,000 litre storage tank and a daily need of about 4,000 litres, so one full tank covers roughly a day and a half. The wash itself is timed rather than continuous, which is what keeps that daily figure within reach. The numbers and the working are on the <a href=\"scoping.html\">problem scoping page</a>."
-    },
-    {
-      keys: ["sensor", "sensors", "parts", "hardware", "components", "esp32", "valve", "pump", "nozzle", "pir"],
-      a: "The parts are deliberately ordinary: a PIR motion sensor, a door sensor, a water-level sensor, an ESP32 controller, a solenoid valve, a pump and sprinkler nozzles. No cameras and no personal data. Each part is labelled on the <a href=\"system.html\">3D model</a>, and the reasoning behind them is on the <a href=\"ideation.html\">idea page</a>."
-    },
-    {
-      keys: ["built", "prototype", "working model", "real", "tested", "installed", "exists"],
-      a: "Honest answer: this is a proposed design, not a working installation yet. The 3D module and the safety simulator show how the logic behaves; the physical build and field testing are still ahead. That is stated plainly under \"Still to be proven\" on the <a href=\"system.html\">system page</a>."
-    },
-    {
-      keys: ["who made", "team", "members", "students", "made this", "author"],
-      a: "Six B.Tech students of KG Reddy College of Engineering &amp; Technology (KGRCET), DTSD Team 3: Rajesh, Charan Tej, Niranjan, Suzan, Harshith and Dhakshitha. Names, roll numbers and the project poster are on the <a href=\"team.html\">team page</a>."
-    },
-    {
-      keys: ["college", "kgr", "kgrcet", "university", "institution", "campus"],
-      a: "This is coursework at <a href=\"https://kgr.ac.in/\" target=\"_blank\" rel=\"noopener noreferrer\">KG Reddy College of Engineering &amp; Technology</a> (KGRCET), Hyderabad — a Design Thinking and Social Innovation project under the Environment theme."
-    },
-    {
-      keys: ["field visit", "mehdipatnam", "where did you go", "site", "survey"],
-      a: "We visited the public toilet at Mehdipatnam Bus Stand, Hyderabad on 9 November 2026, and interviewed people who use it. The photographs and the before/after comparison are on the <a href=\"field-visit.html\">field visit page</a>."
-    },
-    {
-      keys: ["sdg", "sustainable", "goal 6", "theme", "why environment", "united nations"],
-      a: "The theme is Environment, and it maps to SDG 6 — Clean Water and Sanitation. A public toilet needs both halves of that goal: water that is actually clean, and sanitation that is genuinely usable. See <a href=\"scoping.html\">problem scoping</a> for the full argument."
-    },
-    {
-      keys: ["safety", "safe", "risk", "accident", "fail", "error", "stuck"],
-      a: "Safety sits above everything else in the logic: the pump may only run when every sensor agrees the room is empty, the wash is time-limited, and a dry-run cut-off stops the pump when the tank is low. The <a href=\"system.html\">safety simulator</a> lets you try the awkward cases yourself."
-    },
-    {
-      keys: ["cost", "price", "budget", "expensive", "money"],
-      a: "The design uses off-the-shelf parts — sensors, a controller, a valve, a pump and nozzles — so the cost stays close to a standard retrofit. We have not published a quotation; ask the team through the <a href=\"contact.html\">query form</a> and we will share what we have."
-    },
-    {
-      keys: ["contact", "email", "reach", "write to", "query", "ask the team"],
-      a: "Use the <a href=\"contact.html\">project query page</a>, or write to niranjanchatla08@gmail.com. Messages reach the team directly and are answered by a person, not by this helper."
-    },
-    {
-      keys: ["use this", "cite", "reference", "documentation", "drawings", "report", "permission"],
-      a: "You are welcome to use it for a college or municipal project. Write a short note about what you have in mind through the <a href=\"contact.html\">query page</a> and we will share the documentation and drawings we have."
-    },
-    {
-      keys: ["who are you", "are you a bot", "robot", "ai", "chatbot", "human"],
-      a: "I am a small helper built into this page. I match your question against the project's own notes and reply with the closest answer — no outside service is involved, and nothing you type leaves your browser. A team member answers anything I miss."
+      keys: ["which pages", "site map", "what pages", "where do i find", "menu"],
+      a: "Eight pages: Overview, The team, Field visit, User insights, Problem scoping, Our idea, How it works " +
+         "(the 3D module and simulator), and Project query."
     }
   ];
 
-  var CHIPS = [
-    "How does it know the toilet is empty?",
-    "How much water does it use?",
-    "Is it built yet?",
-    "Who made this?"
-  ];
+  var KB = Array.isArray(window.SITE_KB) ? window.SITE_KB : [];
+  var STOP = ("the a an and or of to in on for with at by from is are was were be been being it its this that these " +
+    "those as into about over under than then so if but not no do does did doing have has had you your i we our they " +
+    "their he she them them his her there here what which who whom whose when where why how can could should would " +
+    "will shall may might must please tell give show me my us also any some all more most other such only own same " +
+    "too very s t just don now").split(" ");
+
+  /* light stemming so "cleaning" meets "clean", "sensors" meets "sensor" */
+  function stem(w) {
+    return w.replace(/(ies)$/, "y").replace(/(ing|ed|es|s)$/, "");
+  }
+
+  function words(s) {
+    return String(s || "").toLowerCase().replace(/[^a-z0-9\s]/g, " ").split(/\s+/).filter(function (w) {
+      return w.length > 2 && STOP.indexOf(w) === -1;
+    });
+  }
+
+  /* build a simple index: term -> number of chunks containing it */
+  var df = Object.create(null);
+  var indexed = KB.map(function (item) {
+    var text = (item.h + " " + item.t + " " + (item.c || "")).toLowerCase();
+    var terms = words(text).map(stem);
+    var set = Object.create(null);
+    var tf = Object.create(null);
+    terms.forEach(function (w) {
+      if (!tf[w]) { set[w] = 1; df[w] = (df[w] || 0) + 1; }
+      tf[w] = (tf[w] || 0) + 1;
+    });
+    var head = Object.create(null);
+    words((item.h || "") + " " + (item.p || "")).map(stem).forEach(function (w) { head[w] = 1; });
+
+    /* the same again without the page context, so a passage is judged on its own words */
+    var ownTerms = words((item.h + " " + item.t).toLowerCase()).map(stem);
+    var own = Object.create(null);
+    ownTerms.forEach(function (w) { own[w] = (own[w] || 0) + 1; });
+
+    return { item: item, text: text, set: set, tf: tf, head: head, own: own, len: Math.max(1, terms.length) };
+  });
+  var N = Math.max(1, indexed.length);
+
+  function idf(w) {
+    var n = df[w] || 0;
+    return n ? Math.log(1 + N / n) : 0;
+  }
+
+  function ownScore(row, qs) {
+    var n = 0;
+    qs.forEach(function (q) {
+      if (row.own[q]) n += 1;
+    });
+    return n;
+  }
+
+  function firstChunkOf(url) {
+    for (var i = 0; i < KB.length; i += 1) {
+      if (KB[i].u === url) return KB[i];
+    }
+    return null;
+  }
+
+  function bestChunk(question) {
+    var qs = words(question).map(stem).filter(function (w, i, arr) {
+      return arr.indexOf(w) === i && w.length > 3 && STOP.indexOf(w) === -1;
+    });
+    if (!qs.length) return null;
+
+    var scored = [];
+
+    indexed.forEach(function (row) {
+      var score = 0;
+      var hits = 0;
+      qs.forEach(function (q) {
+        if (row.set[q]) {
+          score += idf(q) * 1.6 * (1 + Math.min(row.tf[q] || 1, 4) * 0.28);
+          if (row.head[q]) score += idf(q) * 1.1;
+          hits += 1;
+          return;
+        }
+        if (q.length >= 5) {
+          var near = Object.keys(row.set).some(function (w) {
+            return w.length > 4 && w.indexOf(q) === 0;
+          });
+          if (near) {
+            score += idf(q) * 0.4;
+            hits += 1;
+          }
+        }
+      });
+      if (!hits) return;
+
+      /* reward a question whose words sit next to each other in the passage */
+      for (var i = 1; i < qs.length; i += 1) {
+        if (row.text.indexOf(qs[i - 1] + " " + qs[i]) !== -1) score += 1.1;
+      }
+
+      score = score * (1 + Math.min(hits, 5) * 0.12) / Math.sqrt(Math.log(8 + row.len));
+      scored.push({ row: row, score: score });
+    });
+
+    if (!scored.length) return null;
+
+    /* a page that keeps coming up is a better answer than one lucky sentence */
+    var pages = Object.create(null);
+    scored.forEach(function (s) {
+      var u = s.row.item.u;
+      if (!pages[u]) pages[u] = { scores: [], rows: [] };
+      pages[u].scores.push(s.score);
+      pages[u].rows.push(s);
+    });
+
+    var best = null;
+    var bestScore = 0;
+    Object.keys(pages).forEach(function (u) {
+      var group = pages[u];
+      group.scores.sort(function (a, b) { return b - a; });
+      var head = group.scores[0] || 0;
+      var rest = (group.scores[1] || 0) + (group.scores[2] || 0);
+      var pageScore = head + rest * 0.22;
+      if (pageScore > bestScore) {
+        bestScore = pageScore;
+        var ownRanked = group.rows.slice().sort(function (a, b) {
+          return ownScore(b.row, qs) - ownScore(a.row, qs);
+        });
+        var winner = ownScore(ownRanked[0].row, qs) > 0 ? ownRanked[0].row.item : firstChunkOf(u);
+        best = winner || ownRanked[0].row.item;
+      }
+    });
+
+    if (bestScore < 0.9) return null;
+    return best;
+  }
+
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"]/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
+    });
+  }
+
+  function trim(text) {
+    if (text.length <= 340) return text;
+    var cut = text.slice(0, 340);
+    var stop = Math.max(cut.lastIndexOf(". "), cut.lastIndexOf("? "), cut.lastIndexOf("! "));
+    if (stop > 160) cut = cut.slice(0, stop + 1);
+    else cut = cut.replace(/\s+\S*$/, "") + "…";
+    return cut;
+  }
+
+  function metaAnswer(question) {
+    var q = " " + question.toLowerCase().replace(/[^a-z0-9\s]/g, " ").replace(/\s+/g, " ") + " ";
+    for (var i = 0; i < META.length; i += 1) {
+      for (var k = 0; k < META[i].keys.length; k += 1) {
+        if (q.indexOf(" " + META[i].keys[k] + " ") !== -1) return META[i].a;
+      }
+    }
+    return null;
+  }
+
+  function replyTo(question) {
+    var meta = metaAnswer(question);
+    if (meta) return meta;
+
+    var chunk = bestChunk(question);
+    if (!chunk) return FALLBACK;
+
+    var head = chunk.h ? "<b>" + escapeHtml(chunk.h) + "</b><br>" : "";
+    return head + escapeHtml(trim(chunk.t)) +
+      '<br><a href="' + chunk.u + '">Open the ' + escapeHtml(chunk.p) + " page</a>";
+  }
 
   var started = false;
 
@@ -109,64 +240,23 @@
 
   function say(text, who) {
     var row = el("div", "assist-msg " + (who === "me" ? "me" : "bot"));
-    var bubble = el("div", "assist-bubble");
-    bubble.innerHTML = text;
-    row.appendChild(bubble);
+    row.appendChild(el("div", "assist-bubble", text));
     log.appendChild(row);
     scrollLog();
-  }
-
-  function normalize(s) {
-    return " " + s.toLowerCase().replace(/[^a-z0-9\s']/g, " ").replace(/\s+/g, " ").trim() + " ";
-  }
-
-  function answerFor(text) {
-    var q = normalize(text);
-    var best = null;
-    var bestScore = 0;
-
-    KB.forEach(function (item) {
-      var score = 0;
-      item.keys.forEach(function (key) {
-        var k = normalize(key);
-        if (q.indexOf(k) !== -1) score += k.trim().length * 3;
-      });
-      /* light word overlap for questions phrased differently */
-      var words = q.split(" ").filter(function (w) {
-        return w.length > 3;
-      });
-      words.forEach(function (w) {
-        if (item.keys.join(" ").indexOf(w) !== -1) score += 2;
-      });
-      if (score > bestScore) {
-        bestScore = score;
-        best = item;
-      }
-    });
-
-    return bestScore >= 6 && best ? best.a : FALLBACK;
   }
 
   function ask(text) {
     var clean = String(text || "").trim();
     if (!clean) return;
-    say(clean.replace(/[<>]/g, ""), "me");
+    say(escapeHtml(clean.replace(/[<>]/g, "")), "me");
     input.value = "";
-    var reply = answerFor(clean);
-    var typing = el("div", "assist-msg bot");
-    typing.appendChild(el("div", "assist-bubble typing", "<i></i><i></i><i></i>"));
-    log.appendChild(typing);
-    scrollLog();
-    window.setTimeout(function () {
-      log.removeChild(typing);
-      say(reply, "bot");
-    }, 260);
+    say(replyTo(clean), "bot");
   }
 
   function buildChips() {
     if (!chipsBox || chipsBox.childElementCount) return;
     CHIPS.forEach(function (q) {
-      var b = el("button", "assist-chip", q);
+      var b = el("button", "assist-chip", escapeHtml(q));
       b.type = "button";
       b.addEventListener("click", function () {
         ask(q);
@@ -184,29 +274,44 @@
       say(GREETING, "bot");
       buildChips();
     }
-    window.setTimeout(function () {
-      input.focus({ preventScroll: true });
-    }, 60);
+    input.focus({ preventScroll: true });
   }
 
   function close() {
     panel.hidden = true;
     root.classList.remove("open");
     fab.setAttribute("aria-expanded", "false");
-    fab.focus({ preventScroll: true });
   }
 
   fab.addEventListener("click", function () {
-    panel.hidden ? open() : close();
+    if (panel.hidden) open();
+    else close();
   });
-  if (closeBtn) closeBtn.addEventListener("click", close);
+
+  if (closeBtn) {
+    closeBtn.addEventListener("click", function (e) {
+      e.preventDefault();
+      close();
+      fab.focus({ preventScroll: true });
+    });
+  }
+
+  /* click anywhere outside the panel closes it, instantly */
+  document.addEventListener("pointerdown", function (e) {
+    if (panel.hidden) return;
+    if (root.contains(e.target)) return;
+    close();
+  });
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && !panel.hidden) {
+      close();
+      fab.focus({ preventScroll: true });
+    }
+  });
 
   form.addEventListener("submit", function (e) {
     e.preventDefault();
     ask(input.value);
-  });
-
-  document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape" && !panel.hidden) close();
   });
 })();

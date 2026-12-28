@@ -88,7 +88,7 @@ Machine-readable contact: [`/.well-known/security.txt`](.well-known/security.txt
 
 ## Project assistant
 
-`js/assistant.js` is the only new runtime since the last audit. It is a closed-loop helper:
+`js/assistant.js` and its generated data file `js/site-kb.js` are the only new runtime since the last audit. They are a closed-loop helper:
 
 - its knowledge base is a plain array inside the file — no fetch, no XHR, no `WebSocket`, no third-party endpoint;
 - it needs no key, so there is nothing to leak and no outbound origin to add to `connect-src`;

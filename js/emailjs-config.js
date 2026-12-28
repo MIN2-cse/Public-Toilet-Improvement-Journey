@@ -14,6 +14,6 @@
 window.EMAILJS_CONFIG = {
   publicKey: "vZTtOO2FYgiyRLZVK",
   serviceId: "service_pxgyuec",  // Email Services > Service ID
-  templateId: "",  // template_xxxxxxx <- paste from Email Templates
+  templateId: "template_fazx3ya",  // Email Templates > Template ID
   toEmail: "niranjanchatla08@gmail.com"
 };
