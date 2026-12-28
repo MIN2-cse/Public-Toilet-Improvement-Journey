@@ -352,6 +352,7 @@
 
   function open() {
     panel.hidden = false;
+    panel.style.display = "flex";
     root.classList.add("open");
     fab.setAttribute("aria-expanded", "true");
     if (!started) {
@@ -364,6 +365,7 @@
 
   function close() {
     panel.hidden = true;
+    panel.style.display = "none";
     root.classList.remove("open");
     fab.setAttribute("aria-expanded", "false");
   }
@@ -407,4 +409,7 @@
     e.preventDefault();
     ask(input.value);
   });
+
+  /* the panel starts closed, whatever the stylesheet says */
+  close();
 })();
