@@ -85,6 +85,38 @@
   <div class="wrap">
     <div class="split">
       <div data-reveal>
+        <div class="eyebrow">The idea in one picture</div>
+        <h2>Three layers, one decision</h2>
+        <p class="intro">Sensing, deciding and cleaning are stacked in that order. If any layer disagrees, water never reaches the nozzle.</p>
+        <ul class="checklist">
+          <li><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Sense</b> &mdash; PIR, door and water-level sensors describe the room.</span></li>
+          <li><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Decide</b> &mdash; the ESP32 applies one rule and waits.</span></li>
+          <li><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Clean</b> &mdash; valve and pump run for a short, timed wash.</span></li>
+        </ul>
+      </div>
+      <div class="stage3d" aria-hidden="true">
+        <div class="glow"></div>
+        <div class="ring"></div>
+        <div class="module-tilt">
+          <div class="module3d">
+            <div class="layer3d">
+              <div class="plate" style="--z:74px"><span class="ico">&#9678;</span><b>Sense</b><small>PIR &middot; door &middot; water</small></div>
+              <div class="plate" style="--z:-74px"><span class="ico">&#9889;</span><b>Clean</b><small>valve &middot; pump &middot; nozzles</small></div>
+            </div>
+            <div class="core">ESP32</div>
+            <div class="pill3d" style="--x:-158px;--y:-62px;--z:0">Safety locked</div>
+            <div class="pill3d" style="--x:112px;--y:66px;--z:0">Auto stop</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section tint">
+  <div class="wrap">
+    <div class="split">
+      <div data-reveal>
         <div class="eyebrow">Why this design</div>
         <h2>Cheap parts, simple rule, honest limits</h2>
         <ul class="checklist">

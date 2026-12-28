@@ -60,12 +60,23 @@
       </div>
       <div class="scene-foot">
         <span class="scene-state" id="sceneState">System state: <b>Idle &mdash; monitoring</b></span>
+        <div class="scene-steps" id="sceneSteps" aria-hidden="true">
+          <span data-step="0">1 Person</span><span data-step="1">2 Leaves</span><span data-step="2">3 Check</span><span data-step="3">4 Wash</span><span data-step="4">5 Reset</span>
+        </div>
         <span class="scene-hint">Drag to orbit &middot; scroll to zoom</span>
       </div>
       <div class="scene-fallback">
         <p><b>3D view needs WebGL.</b></p>
         <p>Your browser or device has it switched off. The flat diagram below shows the same layout.</p>
       </div>
+    </div>
+    <div class="scene-legend" data-reveal>
+      <div><i style="background:#f2f8fc"></i> Toilet and cistern</div>
+      <div><i style="background:#9fd7ec"></i> 6,000 L storage tank</div>
+      <div><i style="background:#c6d6e0"></i> Valve, pump and pipes</div>
+      <div><i style="background:#2b7fae"></i> Nozzle arm</div>
+      <div><i style="background:#1b6b4f"></i> ESP32 controller</div>
+      <div><i style="background:#3f88a8"></i> Person (occupancy)</div>
     </div>
   </div>
 </section>

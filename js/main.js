@@ -54,33 +54,16 @@
       window.scrollTo({ top: 0, behavior: prefersReduced ? "auto" : "smooth" })
     );
 
-  /* ---------- cinematic loader ---------- */
-  const loader = document.getElementById("cineLoader");
-  let loaderHidden = !loader;
-  const hideLoader = () => {
-    if (!loader || loaderHidden) return;
-    loaderHidden = true;
-    loader.classList.add("done");
-    window.setTimeout(() => loader.setAttribute("hidden", ""), 700);
-  };
-  if (loader) {
-    if (prefersReduced) hideLoader();
-    else {
-      window.setTimeout(hideLoader, 820);
-      window.addEventListener("load", () => window.setTimeout(hideLoader, 260));
-    }
-  }
-
   /* ---------- reveal animations ---------- */
   if (motionOK) {
     document.querySelectorAll("[data-reveal]").forEach((el) => {
       gsap.fromTo(
         el,
-        { opacity: 0, y: 26 },
+        { opacity: 0, y: 18 },
         {
           opacity: 1,
           y: 0,
-          duration: 0.85,
+          duration: 0.7,
           ease: "power3.out",
           delay: parseFloat(el.dataset.delay || 0),
           scrollTrigger: st ? { trigger: el, start: "top 88%", once: true } : undefined
@@ -133,8 +116,8 @@
 
   /* ---------- heading mask reveal ---------- */
   if (motionOK && st) {
-    document.querySelectorAll(".section h2, .page-hero h1, .hero.cinematic .cine-title").forEach((h) => {
-      if (h.hasAttribute("data-reveal") || h.classList.contains("cine-title")) return;
+    document.querySelectorAll(".section h2, .page-hero h1").forEach((h) => {
+      if (h.hasAttribute("data-reveal")) return;
       gsap.from(h, {
         clipPath: "inset(0 0 100% 0)",
         y: 20,
@@ -147,7 +130,7 @@
 
   /* ---------- parallax ---------- */
   if (motionOK && st) {
-    document.querySelectorAll(".photo-frame, .fieldcompare, .scene-shell").forEach((el) => {
+    document.querySelectorAll(".hero-photo img, .team-photo, .photo-frame, .fieldcompare, .scene-shell").forEach((el) => {
       gsap.to(el, {
         yPercent: -5,
         ease: "none",
@@ -176,9 +159,9 @@
         const dx = (e.clientX - r.left) / r.width - 0.5;
         const dy = (e.clientY - r.top) / r.height - 0.5;
         gsap.to(card, {
-          rotateX: -dy * 7,
-          rotateY: dx * 9,
-          y: -6,
+          rotateX: -dy * 4,
+          rotateY: dx * 5,
+          y: -4,
           transformPerspective: 900,
           duration: 0.4,
           ease: "power2.out"

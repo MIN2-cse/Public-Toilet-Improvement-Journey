@@ -25,23 +25,49 @@ function build(shell, canvas) {
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.05;
+  renderer.toneMappingExposure = 1.12;
 
   const scene = new THREE.Scene();
-  scene.fog = new THREE.FogExp2(0x0a1f2e, 0.045);
+  scene.fog = new THREE.FogExp2(0x0a1f2e, 0.04);
+
+  // soft studio environment built from a gradient — makes metal, glass and
+  // water read properly without downloading an HDR file
+  function buildEnvironment() {
+    const c = document.createElement("canvas");
+    c.width = 16;
+    c.height = 256;
+    const ctx = c.getContext("2d");
+    const g = ctx.createLinearGradient(0, 0, 0, 256);
+    g.addColorStop(0, "#eaf7ff");
+    g.addColorStop(0.42, "#a9d3e6");
+    g.addColorStop(0.56, "#4d7f99");
+    g.addColorStop(1, "#0b2030");
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, 16, 256);
+    const tex = new THREE.CanvasTexture(c);
+    tex.mapping = THREE.EquirectangularReflectionMapping;
+    tex.colorSpace = THREE.SRGBColorSpace;
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    const env = pmrem.fromEquirectangular(tex).texture;
+    pmrem.dispose();
+    tex.dispose();
+    return env;
+  }
+  scene.environment = buildEnvironment();
+  if ("environmentIntensity" in scene) scene.environmentIntensity = 0.85;
 
   const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 120);
-  camera.position.set(4.4, 3.1, 5.3);
+  camera.position.set(4.1, 2.95, 5.0);
 
   const controls = new OrbitControls(camera, canvas);
-  controls.target.set(0, 1.05, -0.15);
+  controls.target.set(0, 1.02, -0.12);
   controls.enableDamping = true;
   controls.dampingFactor = 0.07;
   controls.minDistance = 3.6;
   controls.maxDistance = 12;
   controls.maxPolarAngle = Math.PI * 0.49;
   controls.autoRotate = !reduced;
-  controls.autoRotateSpeed = 0.55;
+  controls.autoRotateSpeed = 0.32;
   controls.enablePan = false;
 
   /* ---------- lights ---------- */
@@ -211,7 +237,7 @@ function build(shell, canvas) {
   sphere(0.14, personMat.dark, 0, 1.46, -0.01, person).scale.set(1, 0.72, 1);
 
   /* ---------- spray particles ---------- */
-  const COUNT = 220;
+  const COUNT = 320;
   const sprayGeo = new THREE.BufferGeometry();
   const positions = new Float32Array(COUNT * 3);
   const seeds = [];
@@ -225,8 +251,19 @@ function build(shell, canvas) {
     seeds.push(0.012 + Math.random() * 0.03);
   }
   sprayGeo.setAttribute("position", new THREE.BufferAttribute(positions, 3));
+  const loader = new THREE.TextureLoader();
+  const sprayTexture = loader.load("assets/img/water-particle.png");
+  sprayTexture.colorSpace = THREE.SRGBColorSpace;
   const sprayMat = new THREE.PointsMaterial({
-    color: 0xc4ecff, size: 0.05, transparent: true, opacity: 0, depthWrite: false, sizeAttenuation: true
+    color: 0xe6f8ff,
+    size: 0.085,
+    map: sprayTexture,
+    alphaMap: sprayTexture,
+    transparent: true,
+    opacity: 0,
+    depthWrite: false,
+    blending: THREE.AdditiveBlending,
+    sizeAttenuation: true
   });
   const spray = new THREE.Points(sprayGeo, sprayMat);
   root.add(spray);
@@ -236,6 +273,7 @@ function build(shell, canvas) {
     stage: -1,
     personTarget: 1,
     sprayTarget: 0,
+    waterTarget: 1,
     glow: { esp: 0.25, pump: 0.25, nozzle: 0.2, valve: 0.15 }
   };
   const stageGlow = [
@@ -252,6 +290,9 @@ function build(shell, canvas) {
     state.personTarget = s.person;
     state.sprayTarget = s.spray;
     state.glow = { esp: s.esp, pump: s.pump, nozzle: s.nozzle, valve: s.valve };
+    state.waterTarget = index === 3 ? 0.985 : index === 4 ? 0.945 : 1;
+    const steps = document.querySelectorAll("#sceneSteps span");
+    steps.forEach((el, i) => el.classList.toggle("on", i === index));
     const label = document.getElementById("sceneState");
     if (label) {
       const names = [
@@ -276,8 +317,8 @@ function build(shell, canvas) {
     });
   resetBtn &&
     resetBtn.addEventListener("click", () => {
-      camera.position.set(4.4, 3.1, 5.3);
-      controls.target.set(0, 1.05, -0.15);
+      camera.position.set(4.1, 2.95, 5.0);
+      controls.target.set(0, 1.02, -0.12);
       controls.update();
     });
   if (rotateBtn) {
@@ -331,6 +372,10 @@ function build(shell, canvas) {
       person.rotation.y = lerp(person.rotation.y, -0.35, step * 0.5);
     }
 
+    const wt = lerp(waterBody.scale.y, state.waterTarget, step * 0.35);
+    waterBody.scale.y = wt;
+    waterBody.position.y = 0.04 + 0.46 * wt;
+
     sprayMat.opacity = lerp(sprayMat.opacity, state.sprayTarget * 0.95, step);
     if (sprayMat.opacity > 0.02) {
       const arr = sprayGeo.attributes.position.array;
@@ -347,10 +392,10 @@ function build(shell, canvas) {
 
     ledMat.emissiveIntensity = lerp(ledMat.emissiveIntensity, 0.5 + state.glow.esp, step * 0.6);
     nozzleMat.emissiveIntensity = lerp(nozzleMat.emissiveIntensity, state.glow.nozzle, step * 0.6);
-    pumpMat.emissiveIntensity = lerp(pumpMat.emissiveIntensity, state.glow.pump * 0.6, step * 0.6);
+    pumpMat.emissiveIntensity = lerp(pumpMat.emissiveIntensity, state.glow.pump * 0.9, step * 0.6);
     pumpLamp.material.emissiveIntensity = lerp(pumpLamp.material.emissiveIntensity, 0.3 + state.glow.pump, step * 0.6);
-    valveMat.emissiveIntensity = lerp(valveMat.emissiveIntensity, state.glow.valve * 0.6, step * 0.6);
-    nozzleLight.intensity = lerp(nozzleLight.intensity, state.sprayTarget * 20, step * 0.4);
+    valveMat.emissiveIntensity = lerp(valveMat.emissiveIntensity, state.glow.valve * 0.9, step * 0.6);
+    nozzleLight.intensity = lerp(nozzleLight.intensity, state.sprayTarget * 24, step * 0.4);
 
     controls.update();
 

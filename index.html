@@ -18,14 +18,7 @@
 <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
 <script src="js/main.js" defer></script>
 </head>
-<body class="cine">
-<div class="cine-loader" id="cineLoader" aria-hidden="true">
-  <div class="inner">
-    <div class="mark"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s6 6.4 6 10.2A6 6 0 0 1 6 13.2C6 9.4 12 3 12 3z"/></svg></div>
-    <div class="bar"><i></i></div>
-    <p>Smart Toilet &middot; DTSD Team 3</p>
-  </div>
-</div>
+<body>
 <div class="page-veil" id="pageVeil" aria-hidden="true"></div>
 <a class="skip-link" href="#main">Skip to content</a>
 <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
@@ -42,64 +35,40 @@
   </div>
 </header>
 <main id="main">
-<section class="hero cinematic" id="intro">
-  <div class="cine-bg" aria-hidden="true">
-    <span class="cine-beam"></span>
-    <span class="cine-glow g1"></span><span class="cine-glow g2"></span><span class="cine-glow g3"></span>
-    <span class="cine-grid"></span>
-    <span class="cine-grain"></span>
-    <span class="cine-vignette"></span>
-    <span class="bubble b1"></span><span class="bubble b2"></span><span class="bubble b3"></span>
-    <span class="bubble b4"></span><span class="bubble b5"></span><span class="bubble b6"></span>
+<section class="hero light" id="intro">
+  <div class="hero-bg" aria-hidden="true">
+    <span class="glow a"></span><span class="glow b"></span>
+    <span class="hero-grid"></span>
   </div>
   <div class="hero-inner">
     <div class="hero-copy">
-      <span class="cine-kicker ha" style="--d:.55s"><i class="dot dot-live" aria-hidden="true"></i> Design Thinking &middot; Social Innovation &middot; Environment</span>
-      <h1 class="cine-title">
-        <span class="line"><span style="--d:.72s">A public toilet </span></span>
-        <span class="line"><span style="--d:.84s">that <em>cleans itself</em> </span></span>
-        <span class="line"><span style="--d:.96s">once you leave.</span></span>
-      </h1>
-      <p class="lead ha" style="--d:1.18s">The Smart Automatic Toilet Cleaning System is a Design Thinking and Social Innovation project by DTSD Team 3. It waits until the toilet is empty, checks that it is safe, then runs a short wash.</p>
-      <div class="actions ha" style="--d:1.3s">
+      <span class="hero-eyebrow">Design Thinking &middot; Social Innovation &middot; Environment</span>
+      <h1 class="hero-title">A public toilet that <em>cleans itself</em> once you leave.</h1>
+      <p class="lead">The Smart Automatic Toilet Cleaning System is a Design Thinking and Social Innovation project by DTSD Team 3. It waits until the toilet is empty, checks that it is safe, then runs a short wash.</p>
+      <div class="actions">
         <a class="btn btn-lg" href="system.html">See how it works <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         <a class="btn btn-ghost btn-lg" href="field-visit.html">See what we found</a>
       </div>
-      <div class="hero-stats ha" style="--d:1.42s">
+      <div class="hero-stats">
         <div class="hero-stat"><strong><span data-count="5">5</span></strong><span>stage cycle</span></div>
         <div class="hero-stat-sep" aria-hidden="true"></div>
         <div class="hero-stat"><strong><span data-count="3">3</span> sensors</strong><span>PIR &middot; door &middot; water</span></div>
         <div class="hero-stat-sep" aria-hidden="true"></div>
         <div class="hero-stat"><strong>SDG <span data-count="6">6</span></strong><span>clean water &amp; sanitation</span></div>
       </div>
-      <div class="herofoot ha" style="--d:1.54s">
-        <span class="dot dot-live" aria-hidden="true"></span>
-        <span><b>Vacant.</b> Turn the lock to walk in.</span>
-      </div>
+      <p class="herofoot">Six B.Tech students &middot; DTSD Team 3 &middot; Mehdipatnam, Hyderabad</p>
     </div>
-    <div class="stage3d ha" style="--d:1.02s" aria-hidden="true">
-      <div class="glow"></div>
-      <div class="ring"></div>
-      <div class="module-tilt">
-        <div class="module3d">
-          <div class="layer3d">
-            <div class="plate" style="--z:74px"><span class="ico">&#9678;</span><b>Sense</b><small>PIR &middot; door &middot; water</small></div>
-            <div class="plate" style="--z:-74px"><span class="ico">&#9889;</span><b>Clean</b><small>valve &middot; pump &middot; nozzles</small></div>
-          </div>
-          <div class="core">ESP32</div>
-          <div class="pill3d" style="--x:-158px;--y:-56px;--z:0">Safety locked</div>
-          <div class="pill3d" style="--x:118px;--y:62px;--z:0">Auto stop</div>
-        </div>
+    <figure class="hero-photo">
+      <img src="assets/img/team-photo.jpg" width="1568" height="886" fetchpriority="high" decoding="async"
+           alt="DTSD Team 3 holding their Smart Toilet Cleaning System poster at the college review">
+      <div class="float-card">
+        <span class="mark"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s6 6.4 6 10.2A6 6 0 0 1 6 13.2C6 9.4 12 3 12 3z"/></svg></span>
+        <div><b>Team 3 &middot; six members</b><span>Environment theme &middot; SDG 6</span></div>
       </div>
-    </div>
+      <figcaption>DTSD Team 3 with the project poster at our review.</figcaption>
+    </figure>
   </div>
-  <a class="cine-scroll ha" style="--d:1.66s" href="#overview">Scroll <i></i></a>
-</section><div class="marquee" aria-hidden="true">
-  <div class="marquee-track">
-    <span>Sense</span><span>Decide</span><span>Clean</span><span>SDG 6</span><span>PIR &middot; door &middot; water level</span><span>Five-stage cycle</span><span>Mehdipatnam Bus Stand</span>
-    <span>Sense</span><span>Decide</span><span>Clean</span><span>SDG 6</span><span>PIR &middot; door &middot; water level</span><span>Five-stage cycle</span><span>Mehdipatnam Bus Stand</span>
-  </div>
-</div>
+</section>
 <section class="section" id="overview">
   <div class="wrap">
     <div class="eyebrow" data-reveal>What the system does</div>

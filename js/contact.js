@@ -21,7 +21,7 @@
     try {
       window.emailjs.init({ publicKey: cfg.publicKey });
     } catch (err) {
-      console.warn("EmailJS init failed", err);
+      console.warn("Mail init failed", err);
     }
   }
 
@@ -82,10 +82,7 @@
     if (!configured) {
       const href = mailtoHref();
       if (mailLink) mailLink.href = href;
-      showStatus(
-        "EmailJS keys are not set on this deployment yet, so your mail app will open with the message ready to send.",
-        "info"
-      );
+      showStatus("Your mail app will open with the message ready to send.", "info");
       window.location.href = href;
       return;
     }
@@ -105,11 +102,11 @@
       form.reset();
       showStatus("Thank you! Your query has been sent — the team will reply by email.", "ok");
     } catch (err) {
-      console.error("EmailJS send failed", err);
+      console.error("Message send failed", err);
       const href = mailtoHref();
       if (mailLink) mailLink.href = href;
       showStatus(
-        "The mail service could not be reached. Your mail app has been opened instead — or write to " +
+        "The message could not be sent just now. Your mail app has been opened instead — or write to " +
           (cfg.toEmail || "the team") + " directly.",
         "err"
       );
