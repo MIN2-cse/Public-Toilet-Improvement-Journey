@@ -97,7 +97,7 @@ The form posts through EmailJS, called from the page itself. Only three values a
 ```js
 window.EMAILJS_CONFIG = {
   publicKey: "vZTtOO2FYgiyRLZVK", // Account > General > Public Key  (already set)
-  serviceId: "service_xxxxxxx",   // Email Services > Service ID     (still to paste)
+  serviceId: "service_pxgyuec",   // Email Services > Service ID     (set)
   templateId: "template_xxxxxxx", // Email Templates > Template ID   (still to paste)
   toEmail: "niranjanchatla08@gmail.com"
 };

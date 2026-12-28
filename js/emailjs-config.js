@@ -13,7 +13,7 @@
    ============================================================ */
 window.EMAILJS_CONFIG = {
   publicKey: "vZTtOO2FYgiyRLZVK",
-  serviceId: "",   // service_xxxxxxx  <- paste from Email Services
+  serviceId: "service_pxgyuec",  // Email Services > Service ID
   templateId: "",  // template_xxxxxxx <- paste from Email Templates
   toEmail: "niranjanchatla08@gmail.com"
 };
