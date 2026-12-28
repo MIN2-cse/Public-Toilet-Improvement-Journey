@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 788" role="img" aria-label="Clean toilet concept placeholder">
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eaf6fc"/><stop offset="1" stop-color="#c9f0e2"/></linearGradient></defs>
+  <rect width="1400" height="788" fill="url(#bg)"/>
+  <g stroke="#20543f" stroke-width="6" fill="none"><rect x="120" y="140" width="1160" height="560" rx="18"/><path d="M120 420h1160"/><path d="M120 700h1160"/></g>
+  <path d="M560 300h280v260h-60l-20 90h-120l-20-90h-60z" fill="#fff" stroke="#16866b" stroke-width="8"/>
+  <g fill="#4aa7d8"><circle cx="620" cy="220" r="10"/><circle cx="700" cy="240" r="10"/><circle cx="780" cy="220" r="10"/></g>
+  <text x="700" y="740" text-anchor="middle" font-family="Arial,sans-serif" font-size="30" font-weight="700" fill="#12334b">Concept: clean &amp; dry — after auto-cleaning</text>
+</svg>
