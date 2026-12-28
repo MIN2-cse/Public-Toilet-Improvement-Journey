@@ -241,22 +241,42 @@
       }
     });
   }
+  // The final numbers already sit in the HTML. We only animate them once a real
+  // visitor interacts, so crawlers, link previews and no-JS readers always see
+  // the true values instead of a mid-animation frame.
   const counters = document.querySelectorAll("[data-count]");
+  const queued = new Set();
+  let engaged = false;
+
+  function runCounters() {
+    queued.forEach((el) => animateCount(el));
+    queued.clear();
+  }
+
   if ("IntersectionObserver" in window) {
     const cio = new IntersectionObserver(
       (entries) => {
         entries.forEach((e) => {
-          if (e.isIntersecting) {
-            animateCount(e.target);
-            cio.unobserve(e.target);
-          }
+          if (!e.isIntersecting) return;
+          cio.unobserve(e.target);
+          if (engaged) animateCount(e.target);
+          else queued.add(e.target);
         });
       },
       { threshold: 0.4 }
     );
     counters.forEach((el) => cio.observe(el));
-  } else {
-    counters.forEach(animateCount);
+  }
+
+  if (motionOK) {
+    const engage = () => {
+      if (engaged) return;
+      engaged = true;
+      runCounters();
+    };
+    ["pointermove", "scroll", "touchstart", "keydown", "wheel"].forEach((ev) =>
+      window.addEventListener(ev, engage, { once: true, passive: true })
+    );
   }
 
   /* ---------- progress bars ---------- */
