@@ -2,8 +2,8 @@
    3D smart-toilet module (Three.js, self-hosted)
    Drag to orbit · auto-rotate · reacts to the 5-stage cycle
    ============================================================ */
-import * as THREE from "three";
-import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import * as THREE from "../assets/vendor/three/three.module.js";
+import { OrbitControls } from "../assets/vendor/addons/controls/OrbitControls.js";
 
 const shell = document.getElementById("sceneShell");
 const canvas = document.getElementById("sceneCanvas");

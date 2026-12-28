@@ -14,7 +14,7 @@ Static site — no build step. Open `index.html` locally, or push and deploy the
 
 | Page | What it holds |
 |---|---|
-| `index.html` | Hero with the animated 3D module · what the system does · theme & SDG 6 · session index · key numbers |
+| `index.html` | Cinematic hero intro + 3D module · what the system does · theme & SDG 6 · session index · key numbers |
 | `team.html` | The six team members and the project at a glance |
 | `field-visit.html` | Session 02 — Mehdipatnam Bus Stand, draggable before/after comparison, five observations |
 | `insights.html` | Session 03 — who is affected, why it matters, what users asked for |
@@ -34,15 +34,39 @@ Static site — no build step. Open `index.html` locally, or push and deploy the
 | `js/toilet3d.js` | Three.js model: toilet, tank, valve, pump, nozzles, ESP32, person, spray particles |
 | `js/contact.js` | EmailJS form with validation, honeypot and mailto fallback |
 | `js/emailjs-config.js` | **Where you paste your EmailJS keys** |
-| `assets/vendor/` | Self-hosted GSAP, ScrollTrigger, Three.js (+ OrbitControls) and EmailJS — no CDN calls |
+| `assets/vendor/` | Self-hosted GSAP, ScrollTrigger, Three.js (+ OrbitControls) and EmailJS — no CDN calls, hashes listed in SECURITY.md |
+| `vercel.json` | Static config + security headers (CSP, HSTS, frame and MIME protection) |
+| `SECURITY.md` | Threat model, headers, dependency hashes, reporting |
+| `.well-known/security.txt` | Vulnerability reporting contact |
 | `assets/placeholder-*.svg` | Local fallbacks if the hosted photos cannot load |
 
-## Motion & 3D
+## Cinematic hero & motion
 
-- **GSAP + ScrollTrigger** — staggered reveals, hero intro timeline, animated counters, progress bars, 3D card tilt.
-- **Hero module** — a CSS-3D stack (Sense → Decide → Clean) that orbits slowly and tilts toward the pointer.
-- **Three.js scene** (`system.html`) — drag to orbit, scroll to zoom, auto-rotate on/off. The model reacts to the five-stage cycle: the person fades out, the ESP32 and sensors glow during the safety check, the valve and pump light up and spray particles fall while cleaning.
-- Everything falls back gracefully: no GSAP → CSS reveals; no WebGL → flat diagram; `prefers-reduced-motion` → static.
+**Home hero** — a full-height cinematic intro: deep navy/teal stage, rotating light beam, fine grid, film grain, drifting glows and rising water bubbles. On load a short branded loader fades, then the headline reveals line by line out of a mask, followed by the kicker, copy, buttons, stats and the 3D module. The nav is transparent over the hero and turns solid glass on scroll.
+
+**Interaction on every section**
+- Pointer-tracked spotlight glow on all cards, team tiles and panels
+- 3D tilt on cards (`data-tilt`) plus hover lift
+- Scroll-linked parallax on photos and the 3D scene
+- Masked headline reveals for section headings
+- Animated counters and progress bars
+- SVG system diagram draws itself line by line on scroll
+- Keyword marquee strip under the hero (pauses on hover)
+- Page-to-page fade transitions, scroll progress bar, back-to-top, dynamic active nav
+- Hero 3D module (CSS-3D stack) orbits slowly and tilts toward the pointer
+- **Three.js scene** (`system.html`) — drag to orbit, scroll to zoom, orbit on/off, reset. It reacts to the five-stage cycle: the person fades out, the ESP32 and sensors glow at the safety check, the valve and pump light up and spray falls while cleaning.
+
+Everything falls back gracefully: no GSAP → CSS reveals; no WebGL → flat diagram; `prefers-reduced-motion` → static, loader hidden.
+
+## Security & verification
+
+Hardened deployment — details and proof in **[SECURITY.md](SECURITY.md)**:
+
+- Strict **Content-Security-Policy** (`default-src 'self'`, no inline scripts, `frame-ancestors 'none'`), plus `X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`, COOP and HSTS in `vercel.json`.
+- **No third-party script tags and no inline event handlers** — every library is self-hosted in `assets/vendor/` and hash-pinned in SECURITY.md.
+- **No secrets in the repo**; only the EmailJS public key lives in `js/emailjs-config.js`.
+- Contact form: honeypot, client-side validation, HTTPS-only delivery, no storage, mailto fallback.
+- Machine-readable contact: `.well-known/security.txt`.
 
 ## About the system
 
