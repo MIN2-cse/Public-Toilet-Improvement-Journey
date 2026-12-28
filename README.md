@@ -33,6 +33,7 @@ Static site — no build step. Open `index.html` locally, or push and deploy the
 | `js/system.js` | Five-stage cleaning cycle + safety simulator (drives the 3D scene too) |
 | `js/toilet3d.js` | Three.js model: toilet, tank, valve, pump, nozzles, ESP32, person, spray particles |
 | `js/contact.js` | EmailJS form with validation, honeypot and mailto fallback |
+| `js/assistant.js` | Project assistant — keyword answers from the site's own notes, runs entirely in the browser, no network calls |
 | `js/emailjs-config.js` | **Where you paste your EmailJS keys** |
 | `assets/vendor/` | Self-hosted GSAP, ScrollTrigger, Three.js (+ OrbitControls) and EmailJS — no CDN calls, hashes listed in SECURITY.md |
 | `vercel.json` | Static config + security headers (CSP, HSTS, frame and MIME protection) |
@@ -67,6 +68,11 @@ Hardened deployment — details and proof in **[SECURITY.md](SECURITY.md)**:
 - **No secrets in the repo**; only the EmailJS public key lives in `js/emailjs-config.js`.
 - Contact form: honeypot, client-side validation, HTTPS-only delivery, no storage, mailto fallback.
 - Machine-readable contact: `.well-known/security.txt`.
+
+## Project assistant
+
+A small helper widget (bottom-right) answers common questions about the sensors, the cleaning cycle, water use, safety and the team.
+It is deliberately self-contained: the knowledge base ships inside `js/assistant.js`, matching is plain string work, and **nothing the visitor types is sent anywhere** — no API key, no external request, so it works inside the strict CSP. If a question does not match, it points to the query page.
 
 ## About the system
 
@@ -114,7 +120,7 @@ The repository is connected to Vercel (project `public-toilet-improvement-journe
 
 ## Team
 
-DTSD Team 3 · B.Tech — Rajesh (26QM1A0519), Charan Tej (26QM1A0543), Niranjan (26QM1A0544), Sujan (26QM1A0550), Harshith (26QM1A0554), Dhakshitha (26QM1A0558)
+DTSD Team 3 · B.Tech, KG Reddy College of Engineering & Technology (https://kgr.ac.in/) — Rajesh (26QM1A0519), Charan Tej (26QM1A0543), Niranjan (26QM1A0544), Suzan (26QM1A0550), Harshith (26QM1A0554), Dhakshitha (26QM1A0558)
 
 ## Notes
 

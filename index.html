@@ -17,6 +17,7 @@
 <script src="assets/vendor/gsap.min.js" defer></script>
 <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
 <script src="js/main.js" defer></script>
+<script src="js/assistant.js" defer></script>
 </head>
 <body>
 <div class="page-veil" id="pageVeil" aria-hidden="true"></div>
@@ -59,7 +60,7 @@
         <div class="hero-stat-sep" aria-hidden="true"></div>
         <div class="hero-stat"><strong>SDG <span data-count="6">6</span></strong><span>clean water &amp; sanitation</span></div>
       </div>
-      <p class="herofoot">Six B.Tech students &middot; DTSD Team 3 &middot; Mehdipatnam, Hyderabad</p>
+      <p class="herofoot">Six B.Tech students at KGRCET &middot; DTSD Team 3 &middot; Hyderabad</p>
     </div>
   </div>
 </section>
@@ -70,17 +71,17 @@
     <p class="intro" data-reveal>The system detects when the toilet is vacant, then runs a short, controlled cleaning cycle. Nothing sprays while someone may still be inside.</p>
     <div class="cards">
       <article class="card" data-reveal data-tilt>
-        <div class="icon-chip">&#9678;</div>
+        <div class="icon-chip"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M5.6 5.6a9 9 0 0 0 0 12.8M18.4 5.6a9 9 0 0 1 0 12.8"/></svg></div>
         <h3>Sense</h3>
         <p>A PIR sensor looks for a person moving inside, a door sensor notices the door opening and closing, and a water-level sensor keeps the pump from running dry.</p>
       </article>
       <article class="card" data-reveal data-delay="0.08" data-tilt>
-        <div class="icon-chip">&#9672;</div>
+        <div class="icon-chip"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7.5" y="7.5" width="9" height="9" rx="1.6"/><path d="M12 3v4.5M12 16.5V21M3 12h4.5M16.5 12H21"/></svg></div>
         <h3>Decide</h3>
         <p>An ESP32 controller reads every sensor, waits, and starts cleaning only when all of them agree that the toilet is empty and safe.</p>
       </article>
       <article class="card" data-reveal data-delay="0.16" data-tilt>
-        <div class="icon-chip">&#9889;</div>
+        <div class="icon-chip"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.2s6 6.1 6 9.8a6 6 0 0 1-12 0C6 9.3 12 3.2 12 3.2z"/><path d="M9.6 13.6a2.4 2.4 0 0 0 2.4 2.4"/></svg></div>
         <h3>Clean</h3>
         <p>The valve and pump run for a limited time and switch off on their own, while sprinkler nozzles spray water across the toilet.</p>
       </article>
@@ -190,6 +191,28 @@
 </section>
 
 </main>
+
+<div class="assist" id="assist">
+  <button class="assist-fab" id="assistFab" type="button" aria-expanded="false" aria-controls="assistPanel">
+    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.6a8.4 8.4 0 0 1-8.4 8.4H8.2L4 23v-4.3a8.4 8.4 0 0 1 8.6-15.1A8.4 8.4 0 0 1 21 11.6z"/><circle cx="12.4" cy="10.2" r="2"/><path d="M9.1 15.4c.4-1.7 1.7-2.6 3.3-2.6s2.9.9 3.3 2.6"/></svg><span class="assist-fab-text">Ask a doubt</span>
+  </button>
+  <section class="assist-panel" id="assistPanel" hidden aria-label="Project assistant">
+    <header class="assist-head">
+      <span class="assist-avatar"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8.4" r="3.4"/><path d="M5.2 20c.6-3.4 3.3-5.4 6.8-5.4s6.2 2 6.8 5.4"/></svg></span>
+      <div><b>Project assistant</b><span>Answers on the design, water and safety</span></div>
+      <button class="assist-close" id="assistClose" type="button" aria-label="Close the assistant"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </header>
+    <div class="assist-log" id="assistLog" role="log" aria-live="polite" aria-label="Conversation"></div>
+    <div class="assist-chips" id="assistChips"></div>
+    <form class="assist-form" id="assistForm">
+      <label class="assist-sr" for="assistInput">Your question</label>
+      <input id="assistInput" type="text" autocomplete="off" placeholder="Ask about the system...">
+      <button type="submit" aria-label="Send the question"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>
+    </form>
+    <p class="assist-note">A helper on this page &mdash; nothing is sent anywhere. If it misses your question, <a href="contact.html">write to the team</a>.</p>
+  </section>
+</div>
+
 <footer class="footer">
   <div class="footer-in">
     <div>
@@ -208,6 +231,7 @@
   <div class="footer-base">
     <span>&copy; <span data-year>2026</span> DTSD Team 3 &middot; B.Tech &middot; 26QM1A05xx</span>
     <span>Environment theme &middot; SDG 6 &middot; Mehdipatnam, Hyderabad</span>
+    <span>Studied at <a href="https://kgr.ac.in/" target="_blank" rel="noopener noreferrer">KG Reddy College of Engineering &amp; Technology</a></span>
   </div>
 </footer>
 <button class="to-top" id="toTop" aria-label="Back to top"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>

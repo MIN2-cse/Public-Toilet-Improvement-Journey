@@ -85,3 +85,13 @@ Licences: GSAP (GreenSock standard "no charge" licence), Three.js (MIT), EmailJS
 
 Found something? Email **niranjanchatla08@gmail.com** with the page and a short description.
 Machine-readable contact: [`/.well-known/security.txt`](.well-known/security.txt).
+
+## Project assistant
+
+`js/assistant.js` is the only new runtime since the last audit. It is a closed-loop helper:
+
+- its knowledge base is a plain array inside the file — no fetch, no XHR, no `WebSocket`, no third-party endpoint;
+- it needs no key, so there is nothing to leak and no outbound origin to add to `connect-src`;
+- user input is inserted with `textContent`-style escaping (angle brackets stripped) and answers are static strings authored in the repo, so the widget cannot echo script.
+
+If you want to confirm the claim, search the built site for `fetch(`, `XMLHttpRequest` or `new Image(` — the assistant has none.
