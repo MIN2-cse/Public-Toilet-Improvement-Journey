@@ -1,22 +1,19 @@
 /* ============================================================
-   EmailJS configuration
+   Mail configuration
    ------------------------------------------------------------
-   1. Create a free account at https://www.emailjs.com
-   2. Add an email service  -> copy the Service ID
-   3. Create an email template -> copy the Template ID
-      Suggested template variables (match the form field names):
-        {{from_name}}   {{reply_to}}   {{role}}
-        {{topic}}       {{message}}    {{page}}
-   4. Account > General > Public Key -> copy it below
-   5. Paste the three values and redeploy.
+   Only the PUBLIC key belongs in a browser file. It is designed to be
+   visible: it can send mail through your templates and nothing else.
+   The PRIVATE key (Account > Security) grants full API access to the
+   account, so it must never be committed here or pasted into any page.
+   If a private key has ever been shared, rotate it in the dashboard.
 
-   Until these are filled in, the contact form still works:
-   it validates the message and opens the visitor's mail app
-   addressed to `toEmail`.
+   Service ID and Template ID come from the dashboard:
+     Email Services   -> the service ID   (service_xxxxxxx)
+     Email Templates  -> the template ID  (template_xxxxxxx)
    ============================================================ */
 window.EMAILJS_CONFIG = {
-  publicKey: "",   // e.g. "AbCdEfGhIjKlMnOp"
-  serviceId: "",   // e.g. "service_xxxxxxx"
-  templateId: "",  // e.g. "template_xxxxxxx"
+  publicKey: "vZTtOO2FYgiyRLZVK",
+  serviceId: "",   // service_xxxxxxx  <- paste from Email Services
+  templateId: "",  // template_xxxxxxx <- paste from Email Templates
   toEmail: "niranjanchatla08@gmail.com"
 };

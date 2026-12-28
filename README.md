@@ -90,29 +90,34 @@ A regulated 12 V DC supply runs the pump, and a buck converter feeds the 5 V ele
 ### Still to be proven
 This is a proposed design. The test target is ≥ **98%** correct occupied/vacant decisions — not proven yet.
 
-## EmailJS setup (contact form)
+## Mail setup (contact form)
 
-The form already works without any keys: it validates the message and opens the visitor's mail app addressed to the team.
-
-To send messages directly from the site:
-
-1. Create a free account at <https://www.emailjs.com>.
-2. **Email Services** → add your service (e.g. Gmail) → copy the **Service ID**.
-3. **Email Templates** → create one with these variables:
-   `{{from_name}}`, `{{reply_to}}`, `{{role}}`, `{{topic}}`, `{{message}}`, `{{page}}`.
-4. **Account → General → Public Key** → copy it.
-5. Paste all three values into `js/emailjs-config.js`:
+The form posts through EmailJS, called from the page itself. Only three values are needed, all in `js/emailjs-config.js`:
 
 ```js
 window.EMAILJS_CONFIG = {
-  publicKey: "AbCdEfGhIjKlMnOp",
-  serviceId: "service_xxxxxxx",
-  templateId: "template_xxxxxxx",
+  publicKey: "vZTtOO2FYgiyRLZVK", // Account > General > Public Key  (already set)
+  serviceId: "service_xxxxxxx",   // Email Services > Service ID     (still to paste)
+  templateId: "template_xxxxxxx", // Email Templates > Template ID   (still to paste)
   toEmail: "niranjanchatla08@gmail.com"
 };
 ```
 
-6. Redeploy. The form now posts through EmailJS and shows a success message in place.
+The template should use these variables, which the form sends:
+
+| Variable | Value |
+| --- | --- |
+| `{{from_name}}` | visitor's name |
+| `{{reply_to}}` | visitor's email (set it as Reply-To in the template) |
+| `{{role}}` | student / faculty / official / other |
+| `{{topic}}` | chosen subject |
+| `{{message}}` | the message |
+| `{{subject}}` | ready-made subject line |
+| `{{page}}` | URL the message came from |
+
+**Which key goes where.** The public key is meant to be visible in the browser: it can only send through your own templates. The private key (Account > Security) must never be committed to this repo or pasted into a page — it grants full API access to the account. If it has ever been shared, rotate it in the dashboard; nothing in this site needs it.
+
+If the two IDs are missing, or a send fails, the form does not dead-end: it reveals three working buttons — open your mail app, compose in Gmail, or copy the whole message — so a visitor's question still reaches the team.
 
 ## Deploy
 

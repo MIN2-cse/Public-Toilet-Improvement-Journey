@@ -589,3 +589,10 @@ html.gsap [data-reveal]{opacity:1;transform:none;transition:none}
   .assist-bubble.typing i{animation:none}
 }
 @media print{.assist{display:none}}
+
+/* ---------- query form: alternative ways to send ---------- */
+.form-alt{margin-top:16px;border:1px solid var(--line);border-radius:10px;background:#fbfdfe;padding:14px 16px}
+.form-alt p{margin:0 0 12px;font-size:13px;color:#547184;line-height:1.55}
+.form-alt-row{display:flex;gap:8px;flex-wrap:wrap}
+.form-alt-row .btn{font-size:13px;padding:10px 16px}
+@media(max-width:520px){.form-alt-row .btn{width:100%}}
