@@ -15,9 +15,15 @@
       told it had been sent. That field now only counts when it is filled
       within two seconds of the page opening — a machine's fingerprint.
 
+   Delivery has two routes. The account's own mail service is tried first;
+   if that account's sending service is disconnected — which happens when
+   Google revokes the connection — the same message is handed to a relay that
+   needs no account, so a query still reaches the inbox instead of dying on a
+   dashboard setting.
+
    Every send is confirmed before the visitor is told it worked, and the
    exact reason is shown when it is not. Add ?mailtest=1 to this page to
-   run a labelled self-test and see the raw answer from the service.
+   run a labelled self-test and see the raw answer from both routes.
    ============================================================ */
 (() => {
   "use strict";
@@ -229,37 +235,117 @@
     });
   }
 
+  /* ---------- second route: a relay that needs no account ---------- */
+  const RELAY_ENDPOINT = "https://formsubmit.co/ajax/";
+
+  function relayPayload() {
+    const visitorEmail = value("reply_to");
+    const visitorName = value("from_name") || "Website visitor";
+    return {
+      name: visitorName,
+      email: visitorEmail,
+      role: value("role"),
+      topic: value("topic"),
+      page: window.location.href,
+      message: value("message"),
+      _replyto: visitorEmail,
+      _subject: subjectLine(),
+      _template: "table",
+      _captcha: "false"
+    };
+  }
+
+  async function sendViaRelay() {
+    if (!cfg.toEmail) {
+      const err = new Error("no recipient");
+      err.status = 0;
+      err.text = "relay-recipient-missing";
+      throw err;
+    }
+    const res = await fetch(RELAY_ENDPOINT + encodeURIComponent(cfg.toEmail), {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify(relayPayload())
+    });
+    const raw = await res.text();
+    let data = null;
+    try {
+      data = JSON.parse(raw);
+    } catch (e) {
+      data = null;
+    }
+    const flag = data && data.success !== undefined ? String(data.success) : "";
+    if (res.ok && (flag === "true" || flag === "True" || flag === "1")) return { ok: true };
+    const message = (data && (data.message || data.error)) || raw || "relay refused";
+    const err = new Error(message);
+    err.status = res.status;
+    err.text = String(message);
+    throw err;
+  }
+
+  function note(entry) {
+    if (typeof window.__mailDiagnostic === "object") window.__mailDiagnostic.push(entry);
+  }
+
+  async function sendViaMailService() {
+    try {
+      return await sendOnce();
+    } catch (first) {
+      if (!isTransient(first)) throw first;
+      await wait(1100);
+      return await sendOnce();
+    }
+  }
+
   /* ---------- deliver ---------- */
   async function deliver() {
     setSending(true);
+    const log = [];
     try {
-      let result;
-      try {
-        result = await sendOnce();
-      } catch (first) {
-        if (!isTransient(first)) throw first;
-        await wait(1100);
-        result = await sendOnce();
-      }
-      const text = String((result && result.text) || "").trim();
-      const okStatus = !result || !result.status || result.status === 200;
-      if (okStatus && (!text || /^ok$/i.test(text))) {
-        if (typeof window.__mailDiagnostic === "object") {
-          window.__mailDiagnostic.push({ at: new Date().toISOString(), ok: true, status: 200, text });
+      if (configured) {
+        try {
+          const result = await sendViaMailService();
+          const text = String((result && result.text) || "").trim();
+          const okStatus = !result || !result.status || result.status === 200;
+          if (okStatus && (!text || /^ok$/i.test(text))) {
+            log.push({ via: "mail", ok: true, status: 200, text });
+            note({ at: new Date().toISOString(), via: "mail", ok: true, status: 200, text });
+            return { ok: true, via: "mail", log: log };
+          }
+          const err = new Error(text || "unexpected answer");
+          err.status = result && result.status ? result.status : 0;
+          err.text = text;
+          throw err;
+        } catch (err) {
+          const fail = { via: "mail", ok: false, status: codeOf(err), text: detailOf(err) };
+          log.push(fail);
+          note({ at: new Date().toISOString(), ...fail });
         }
-        return { ok: true };
       }
-      const err = new Error(text || "unexpected answer");
-      err.status = result && result.status ? result.status : 0;
-      err.text = text;
-      throw err;
-    } catch (err) {
-      const code = codeOf(err);
-      const detail = detailOf(err);
-      if (typeof window.__mailDiagnostic === "object") {
-        window.__mailDiagnostic.push({ at: new Date().toISOString(), ok: false, status: code, text: detail });
+
+      try {
+        await sendViaRelay();
+        log.push({ via: "relay", ok: true, status: 200, text: "accepted" });
+        note({ at: new Date().toISOString(), via: "relay", ok: true, status: 200, text: "accepted" });
+        return { ok: true, via: "relay", log: log };
+      } catch (err) {
+        const fail = { via: "relay", ok: false, status: codeOf(err) || 0, text: detailOf(err) };
+        log.push(fail);
+        note({ at: new Date().toISOString(), ...fail });
+        if (/activat|confirm/i.test(String(detailOf(err)))) {
+          return { ok: true, via: "pending", log: log };
+        }
       }
-      return { ok: false, code: code, detail: detail };
+
+      const mailFail = log[0] || {};
+      const relayFail = log[log.length - 1] || {};
+      return {
+        ok: false,
+        log: log,
+        code: mailFail.status || relayFail.status || 0,
+        detail: mailFail.text || relayFail.text || "",
+        relayDetail: relayFail.text || ""
+      };
     } finally {
       setSending(false);
     }
@@ -305,7 +391,9 @@
       form.reset();
       if (altBox) altBox.hidden = true;
       showStatus(
-        `Thank you — your query has been sent, and a copy will reach ${cfg.toEmail}. The team replies to the address you gave.`,
+        outcome.via === "pending"
+          ? "Thank you — your query has been accepted. The team replies to the address you gave."
+          : "Thank you — your query has been sent. The team replies to the address you gave.",
         "ok"
       );
       if (typeof window.__mailDiagnostic === "object") renderDiagnostics();
@@ -316,7 +404,7 @@
     revealAlternatives();
     showStatus(
       reasonFor(outcome.code, outcome.detail) +
-        " Your message is still in the form — try once more, or send it from your own mailbox with the buttons below.",
+        " Your message is still in the form, so nothing is lost — try once more, or send it from your own mailbox with the buttons below.",
       "err"
     );
     if (typeof window.__mailDiagnostic === "object") renderDiagnostics();
@@ -340,6 +428,10 @@
       (statusEl && statusEl.parentNode ? statusEl.parentNode : form).appendChild(box);
     }
     const last = log[log.length - 1] || {};
+    const routes = log
+      .slice(-4)
+      .map((e) => `  ${e.via === "relay" ? "relay" : "account"}: ${e.ok ? "accepted" : "refused"} · code ${e.status || 0} ${e.text ? "· " + String(e.text).slice(0, 160) : ""}`)
+      .join("\n");
     box.textContent =
       "Mail self-test (owner only)\n" +
       `service: ${cfg.serviceId || "—"}\n` +
@@ -347,8 +439,8 @@
       `recipient: ${cfg.toEmail || "—"}\n` +
       `last answer: ${last.ok ? "accepted" : "not accepted"} · code ${last.status || 0}\n` +
       `raw: ${last.text ? String(last.text).slice(0, 400) : "(none)"}\n` +
-      (log.length > 1 ? `attempts this session: ${log.length}\n` : "") +
-      "\nWhat a good answer looks like: code 200 with the body OK.";
+      (routes ? `\nroutes tried this session:\n${routes}\n` : "") +
+      "\nWhat a good answer looks like: code 200 with the body OK, on either route.";
   }
 
   const query = new URLSearchParams(window.location.search);

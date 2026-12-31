@@ -124,7 +124,15 @@ The form sends every field under several common names, so the template works whi
 
 **A Gmail sender refuses a foreign From address.** That is why the form puts the team's own address in `from_email` and carries the visitor's address only in `reply_to` / `email`. Put the visitor's address in the template's From field and Google rejects the message while the page still looks as though it sent.
 
-**Testing it.** Open `contact.html?mailtest=1` — the page fills itself with a test message, sends it, and prints the raw answer from the mail service (service, template, recipient, status code, response body) under the form. A working setup answers `code 200` with the body `OK`. Anything else names the fault: 402 means the sending service is not connected, 404 the template, and a `From`-related message means the sender address was refused.
+**Testing it.** Open `contact.html?mailtest=1` — the page fills itself with a test message, sends it, and prints the raw answer from the mail service (service, template, recipient, status code, response body) under the form. A working setup answers `code 200` with the body `OK`. Anything else names the fault: a service-related message means the account's sending service is disconnected, a template message means the template is missing, and a `From`-related message means the sender address was refused. The panel also lists what each route answered, so a broken dashboard setting can no longer hide behind a friendly message.
+
+### Two delivery routes
+
+The form tries the account's own mail service first. If that service is disconnected — Google revokes the connection when the account password changes or the Consent Screen is edited, and the answer comes back as *"The service is not connected"* — the same message is handed to a second route that needs no account at all (`https://formsubmit.co/ajax/<recipient>`). The visitor sees one message either way; only the delivery route changes.
+
+The relay asks for confirmation the very first time it is used: the first real submission causes a one-time email to `toEmail` with an **Activate** button. Click it once and everything afterwards goes straight through. Until it is clicked the form says the query was *accepted*, not sent.
+
+`connect-src` in `vercel.json` allows both hosts. If the second route is ever unwanted, deleting the `sendViaRelay` branch in `js/contact.js` restores the single-route behaviour.
 
 **Which key goes where.** The public key is meant to be visible in the browser: it can only send through your own templates. The private key (Account > Security) must never be committed to this repo or pasted into a page — it grants full API access to the account. If it has ever been shared, rotate it in the dashboard; nothing in this site needs it.
 
