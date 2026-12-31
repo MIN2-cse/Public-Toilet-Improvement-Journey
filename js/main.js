@@ -87,31 +87,50 @@
     document.querySelectorAll("[data-reveal]").forEach((el) => el.classList.add("in"));
   }
 
-  /* ---------- CSS 3D module: orbit + pointer parallax ---------- */
-  const module3d = document.querySelector(".module3d");
-  const tiltWrap = document.querySelector(".module-tilt");
-  if (motionOK && module3d) {
-    gsap.to(module3d, { rotateY: "+=360", duration: 42, repeat: -1, ease: "none", transformOrigin: "50% 50%" });
-    gsap.to(module3d.querySelectorAll(".pill3d"), {
-      y: (i) => [-7, 7][i % 2],
-      duration: 2.6,
-      repeat: -1,
-      yoyo: true,
-      ease: "sine.inOut",
-      stagger: 0.35
-    });
-    const stage = document.querySelector(".hero .stage3d");
-    if (tiltWrap && stage && !window.matchMedia("(pointer: coarse)").matches) {
-      stage.addEventListener("pointermove", (e) => {
-        const r = stage.getBoundingClientRect();
-        const dx = (e.clientX - r.left) / r.width - 0.5;
-        const dy = (e.clientY - r.top) / r.height - 0.5;
-        gsap.to(tiltWrap, { rotateX: -dy * 14, rotateY: dx * 20, duration: 0.6, ease: "power2.out", transformPerspective: 1000 });
+  /* ---------- idea page: the decision rule, live ---------- */
+  const ideaStage = document.getElementById("ideaStage");
+  const ruleOut = document.getElementById("ruleOut");
+  if (ideaStage && ruleOut) {
+    const state = { person: false, door: true, water: true };
+    const layer = (name) => ideaStage.querySelector('[data-layer="' + name + '"]');
+    const layers = { sense: layer("sense"), decide: layer("decide"), clean: layer("clean") };
+
+    const paintRule = () => {
+      ideaStage.querySelectorAll(".sw").forEach((btn) => {
+        const on = Boolean(state[btn.dataset.rule]);
+        btn.setAttribute("aria-pressed", on ? "true" : "false");
+        const word = btn.querySelector("em");
+        if (word) word.textContent = on ? "Yes" : "No";
       });
-      stage.addEventListener("pointerleave", () =>
-        gsap.to(tiltWrap, { rotateX: 0, rotateY: 0, duration: 0.9, ease: "power3.out" })
-      );
-    }
+
+      const spray = !state.person && state.door && state.water;
+      let reason = "nobody is inside and the tank has water, so the timed wash may run.";
+      if (state.person) reason = "someone is inside, so the valve stays closed until the room is empty.";
+      else if (!state.door) reason = "the door is open, so the room may not be empty yet.";
+      else if (!state.water) reason = "the tank is low, so the pump is blocked to avoid a dry run.";
+
+      ruleOut.className = "rule-out " + (spray ? "is-spray" : "is-hold");
+      ruleOut.innerHTML = "<b>" + (spray ? "Spray" : "Hold") + "</b> &mdash; " + reason;
+
+      if (layers.sense) layers.sense.classList.add("is-active");
+      if (layers.decide) {
+        layers.decide.classList.toggle("is-active", spray);
+        layers.decide.classList.toggle("is-held", !spray);
+      }
+      if (layers.clean) {
+        layers.clean.classList.toggle("is-active", spray);
+        layers.clean.classList.toggle("is-held", false);
+      }
+    };
+
+    ideaStage.querySelectorAll(".sw").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state[btn.dataset.rule] = !state[btn.dataset.rule];
+        paintRule();
+      });
+    });
+
+    paintRule();
   }
 
   /* ---------- heading mask reveal ---------- */
