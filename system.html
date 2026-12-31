@@ -13,13 +13,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Newsreader:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=Sora:wght@600;700;800&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=5cbb96ad">
+<link rel="stylesheet" href="css/style.css?v=449695ef">
 <script src="assets/vendor/gsap.min.js" defer></script>
 <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
-<script src="js/main.js?v=5cbb96ad" defer></script>
-<script src="js/site-kb.js?v=5cbb96ad" defer></script>
-<script src="js/assistant.js?v=5cbb96ad" defer></script>
-<script src="js/system.js?v=5cbb96ad" defer></script>
+<script src="js/main.js?v=449695ef" defer></script>
+<script src="js/site-kb.js?v=449695ef" defer></script>
+<script src="js/assistant.js?v=449695ef" defer></script>
+<script src="js/system.js?v=449695ef" defer></script>
 </head>
 <body>
 <div class="page-veil" id="pageVeil" aria-hidden="true"></div>
@@ -123,26 +123,32 @@
               <path d="M398 294h48v80h-22" fill="none" stroke="#8c9a91" stroke-width="4"/>
               <path d="M252 94H473V278H548" fill="none" stroke="#7d8e85" stroke-width="10" stroke-linejoin="round"/>
               <text x="396" y="78" font-size="17" font-weight="700" fill="#1b3026">Nozzles</text>
-              <g fill="#65776e"><path d="M267 94l-10 18h20z"/><path d="M334 94l-10 18h20z"/><path d="M401 94l-10 18h20z"/></g>
+              <g id="nozzleHeads" fill="#65776e"><path d="M267 94l-10 18h20z"/><path d="M334 94l-10 18h20z"/><path d="M401 94l-10 18h20z"/></g>
               <path d="M160 180V28H490V385H505M490 28V18" fill="none" stroke="#6e8176" stroke-width="2" stroke-dasharray="5 5"/>
               <path d="M590 202h64v178h-60" fill="none" stroke="#6e8176" stroke-width="2" stroke-dasharray="5 5"/>
               <rect x="500" y="45" width="145" height="148" rx="10" fill="#fff" stroke="#20543f" stroke-width="5"/>
-              <rect x="505" y="94" width="135" height="94" fill="#5ba5c9"/>
+              <rect id="tankWater" x="505" y="94" width="135" height="94" fill="#5ba5c9"/>
               <text x="528" y="77" font-size="17" font-weight="700" fill="#1b3026">Water tank</text>
               <circle cx="632" cy="164" r="8" fill="#f4c52f" stroke="#1b3026" stroke-width="2"/>
               <path d="M570 193v34" stroke="#7d8e85" stroke-width="9"/>
-              <path d="M555 232l15 10 15-10-15-10zM555 252l15-10 15 10-15 10z" fill="#b8c8bf" stroke="#1b3026" stroke-width="2"/>
+              <path id="valveBody" d="M555 232l15 10 15-10-15-10zM555 252l15-10 15 10-15 10z" fill="#b8c8bf" stroke="#1b3026" stroke-width="2"/>
               <text x="597" y="247" font-size="17" font-weight="700" fill="#1b3026">Valve</text>
               <path d="M570 263v20" stroke="#7d8e85" stroke-width="8"/>
-              <circle cx="570" cy="300" r="27" fill="#dce8e1" stroke="#1b3026" stroke-width="3"/>
-              <path d="M553 300h34M570 283v34" stroke="#1b3026" stroke-width="5" stroke-linecap="round"/>
+              <circle id="pumpBody" cx="570" cy="300" r="27" fill="#dce8e1" stroke="#1b3026" stroke-width="3"/>
+              <path id="pumpCross" d="M553 300h34M570 283v34" stroke="#1b3026" stroke-width="5" stroke-linecap="round"/>
               <text x="605" y="306" font-size="17" font-weight="700" fill="#1b3026">Pump</text>
               <path d="M570 328v42" stroke="#6e8176" stroke-width="2" stroke-dasharray="5 5"/>
-              <rect x="500" y="385" width="135" height="67" rx="8" fill="#142e23"/>
-              <circle cx="518" cy="418" r="7" fill="#73d5a4"/>
-              <text x="550" y="426" font-size="18" font-weight="800" fill="white">ESP32</text>
+              <rect id="espBody" x="500" y="385" width="135" height="67" rx="8" fill="#142e23"/>
+              <circle id="espLed" cx="518" cy="418" r="7" fill="#73d5a4"/>
+              <text x="546" y="416" font-size="17" font-weight="800" fill="white">ESP32</text>
+              <text id="espState" x="546" y="436" font-size="11.5" font-weight="700" letter-spacing="1.6" fill="#8fd8b4">READY</text>
               <path d="M500 418H485V18H184" fill="none" stroke="#6e8176" stroke-width="2" stroke-dasharray="5 5"/>
             </svg>
+        <p class="diagram-caption" id="diagramCaption">
+          <span class="diagram-dot" aria-hidden="true"></span>
+          <span id="diagramCaptionText">The room is empty and every check passes. Run the cycle to watch the wash.</span>
+        </p>
+        <p class="diagram-note">The drawing follows one rule: <b>no water while someone may still be inside.</b></p>
       </div>
       <div class="workflow-pane">
         <div class="workflow-dots" id="workflowDots" aria-hidden="true">
@@ -289,6 +295,6 @@
   </div>
 </footer>
 <button class="to-top" id="toTop" aria-label="Back to top"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
-<script type="module" src="js/toilet3d.js?v=5cbb96ad"></script>
+<script type="module" src="js/toilet3d.js?v=449695ef"></script>
 </body>
 </html>

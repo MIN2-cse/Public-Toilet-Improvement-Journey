@@ -80,19 +80,67 @@
     return "";
   }
 
-  function paintScene(index) {
-    if (personFigure) personFigure.classList.toggle("is-visible", index === 0);
-    if (sprayEffect)
+  const valveBody = $("valveBody");
+  const pumpBody = $("pumpBody");
+  const pumpCross = $("pumpCross");
+  const espState = $("espState");
+  const diagramSvg = document.querySelector(".diagram-svg");
+  const caption = $("diagramCaption");
+  const captionText = $("diagramCaptionText");
+
+  /* The drawing always obeys the rule: nothing sprays while a person may still be
+     inside, while the door is open, or while the tank is low. */
+  function paintDiagram() {
+    const personInside = (movement && movement.value === "person") || currentStep === 0;
+    const doorOpen = Boolean(door && door.value === "open");
+    const lowWater = Boolean(water && water.value === "low");
+    const blocked = personInside || doorOpen || lowWater;
+    const washing = currentStep === 3 && !blocked;
+
+    if (personFigure) personFigure.classList.toggle("is-visible", personInside);
+    if (sprayEffect) {
       sprayEffect.querySelectorAll(".spray-stream").forEach((line) => {
-        line.classList.toggle("is-spraying", index === 3);
+        line.classList.toggle("is-spraying", washing);
       });
+    }
+    if (valveBody) valveBody.classList.toggle("is-open", washing);
+    if (pumpBody) pumpBody.classList.toggle("is-running", washing);
+    if (pumpCross) pumpCross.classList.toggle("is-running", washing);
+
+    if (diagramSvg) {
+      diagramSvg.classList.toggle("is-washing", washing);
+      diagramSvg.classList.toggle("state-clean", washing);
+      diagramSvg.classList.toggle("state-wait", !washing && blocked);
+      diagramSvg.classList.toggle("state-safe", !washing && !blocked);
+    }
+
+    if (espState) {
+      espState.textContent = washing ? "WASHING" : personInside ? "OCCUPIED" : blocked ? "LOCKED" : "READY";
+    }
+
+    if (caption && captionText) {
+      caption.classList.toggle("is-hold", !washing && blocked);
+      caption.classList.toggle("is-wash", washing);
+      if (washing) {
+        captionText.textContent = "Room empty, door closed, water OK — the valve opens and the nozzles wash for a fixed time.";
+      } else if (personInside) {
+        captionText.textContent = "Someone is inside — the valve stays closed and not a drop is sprayed.";
+      } else if (doorOpen) {
+        captionText.textContent = "The door is open, so the room may not be empty — the system waits.";
+      } else if (lowWater) {
+        captionText.textContent = "The tank is low — the pump is blocked so it cannot run dry.";
+      } else {
+        captionText.textContent = "The room is empty and every check passes. Run the cycle to watch the wash.";
+      }
+    }
+
     if (window.ToiletScene && typeof window.ToiletScene.setStage === "function") {
-      window.ToiletScene.setStage(index);
+      window.ToiletScene.setStage(currentStep);
     }
   }
 
   function renderStep(index) {
-    paintScene(index);
+    paintDiagram();
     stepEls.forEach((el, i) => {
       el.classList.toggle("active", i === index);
       el.classList.toggle("done", i < index);
@@ -119,6 +167,8 @@
       if (movement) movement.value = "none";
       if (door) door.value = "closed";
     }
+    /* the sensor values just changed, so redraw the room once more */
+    paintDiagram();
   }
 
   function advanceStep() {
@@ -166,6 +216,11 @@
       if (currentStep === stages.length - 1) stopTimer();
     }, delay);
   }
+
+  [movement, door, water].forEach((sel) => {
+    sel && sel.addEventListener("change", paintDiagram);
+  });
+  paintDiagram();
 
   runBtn && runBtn.addEventListener("click", startCycle);
   runSimBtn && runSimBtn.addEventListener("click", startCycle);

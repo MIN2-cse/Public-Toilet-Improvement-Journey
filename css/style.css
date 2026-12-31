@@ -675,3 +675,39 @@ html.gsap [data-reveal]{opacity:1;transform:none;transition:none}
   margin:0;font-family:var(--font-serif);font-size:clamp(19px,2.4vw,25px);line-height:1.5;color:var(--navy);
 }
 .section.tight{padding-top:0}
+
+/* ---------- system diagram states (follows the safety rule) ---------- */
+.person-figure{opacity:0;transition:opacity .45s ease}
+.person-figure.is-visible{opacity:1}
+.spray-stream{opacity:0;transition:opacity .25s ease}
+.spray-stream.is-spraying{opacity:1;animation:sprayPulse 1.5s ease-in-out infinite}
+@keyframes sprayPulse{0%,100%{opacity:.45}50%{opacity:1}}
+#valveBody{transition:fill .3s ease}
+#valveBody.is-open{fill:#5fd39a}
+#pumpBody{transition:fill .3s ease}
+#pumpBody.is-running{fill:#c6f3da}
+#pumpCross.is-running{animation:pumpSpin 1.1s linear infinite;transform-box:fill-box;transform-origin:center}
+@keyframes pumpSpin{to{transform:rotate(360deg)}}
+#espLed{transition:fill .3s ease}
+#tankWater{transform-box:fill-box;transform-origin:50% 100%;transition:transform 1.4s ease}
+.diagram-svg.is-washing #tankWater{transform:scaleY(.87)}
+.diagram-svg.state-wait #espLed{fill:#f4c52f}
+.diagram-svg.state-clean #espLed{fill:#4aa7d8}
+.diagram-svg.state-safe #espLed{fill:#73d5a4}
+#espState{transition:fill .3s ease}
+
+.diagram-caption{
+  display:flex;align-items:flex-start;gap:9px;margin:14px 0 6px;font-size:13.5px;line-height:1.55;
+  color:#3d5766;background:#fff;border:1px solid var(--line);border-radius:10px;padding:11px 14px;
+}
+.diagram-dot{width:8px;height:8px;border-radius:50%;background:var(--green);flex:none;margin-top:6px;transition:background .3s}
+.diagram-caption.is-hold{border-color:#f2dfbf;background:var(--amber-bg);color:#7c4a08}
+.diagram-caption.is-hold .diagram-dot{background:var(--amber)}
+.diagram-caption.is-wash{border-color:#bfe0f2;background:#f5fbfe;color:#245a75}
+.diagram-caption.is-wash .diagram-dot{background:var(--blue)}
+.diagram-note{margin:0;font-size:12px;color:#8aa0ad}
+.diagram-note b{color:#5c7484}
+@media(prefers-reduced-motion:reduce){
+  .spray-stream.is-spraying{animation:none;opacity:.9}
+  #pumpCross.is-running{animation:none}
+}
