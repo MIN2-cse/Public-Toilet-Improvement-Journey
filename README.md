@@ -104,21 +104,31 @@ window.EMAILJS_CONFIG = {
 };
 ```
 
-The template should use these variables, which the form sends:
+The form sends every field under several common names, so the template works whichever spelling this account uses. The important ones:
 
 | Variable | Value |
 | --- | --- |
-| `{{from_name}}` | visitor's name |
-| `{{reply_to}}` | visitor's email (set it as Reply-To in the template) |
-| `{{role}}` | student / faculty / official / other |
-| `{{topic}}` | chosen subject |
-| `{{message}}` | the message |
-| `{{subject}}` | ready-made subject line |
-| `{{page}}` | URL the message came from |
+| `{{to_email}}` | **the team address — this is the one the template's "To" field must point at** |
+| `{{reply_to}}` | visitor's email — set this as the template's Reply-To |
+| `{{from_name}}` / `{{name}}` | visitor's name |
+| `{{message}}` / `{{content}}` | the message |
+| `{{body}}` | the whole message, already composed as plain text |
+| `{{subject}}` / `{{title}}` | ready-made subject line |
+| `{{role}}`, `{{topic}}`, `{{page}}`, `{{sent_at}}` | context |
+
+**The three settings that decide whether mail actually arrives.** All three are on the EmailJS dashboard, not in this repo:
+
+1. **Email Templates → the template → "To Email"** must be `{{to_email}}` (or the literal address). If it is blank, or it points at `{{reply_to}}`, the message goes nowhere and no inbox ever sees it.
+2. **Reply To** should be `{{reply_to}}` so hitting reply answers the visitor.
+3. **Email Services → the Gmail service** must show as connected. Google drops the connection when the account password changes or the token expires; reconnect it, then send again.
+
+**A Gmail sender refuses a foreign From address.** That is why the form puts the team's own address in `from_email` and carries the visitor's address only in `reply_to` / `email`. Put the visitor's address in the template's From field and Google rejects the message while the page still looks as though it sent.
+
+**Testing it.** Open `contact.html?mailtest=1` — the page fills itself with a test message, sends it, and prints the raw answer from the mail service (service, template, recipient, status code, response body) under the form. A working setup answers `code 200` with the body `OK`. Anything else names the fault: 402 means the sending service is not connected, 404 the template, and a `From`-related message means the sender address was refused.
 
 **Which key goes where.** The public key is meant to be visible in the browser: it can only send through your own templates. The private key (Account > Security) must never be committed to this repo or pasted into a page — it grants full API access to the account. If it has ever been shared, rotate it in the dashboard; nothing in this site needs it.
 
-If the two IDs are missing, or a send fails, the form does not dead-end: it reveals three working buttons — open your mail app, compose in Gmail, or copy the whole message — so a visitor's question still reaches the team.
+If an ID is missing, or a send fails, the form does not dead-end and does not pretend: it names the fault, keeps the typed message in the form, retries once on a network blip, and reveals three working buttons — open your mail app, compose in Gmail, or copy the whole message. A send is only reported as sent after the service confirms it. The hidden anti-spam field only counts within two seconds of page load, so a browser autofill can no longer swallow a real query while telling the visitor it was delivered.
 
 ## Cache busting
 
